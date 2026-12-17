@@ -215,6 +215,24 @@ h3.sec{font-size:15px;color:#2f8fc4;font-weight:700;margin:22px 4px 10px}
 .lines{margin-top:4px}
 .lines i{display:block;border-bottom:1px dotted #000;height:18px}
 
+
+/* semantic content blocks */
+.blk{border-radius:14px;padding:12px 14px;margin:10px 0;border-inline-start:5px solid;font-size:15.5px;line-height:1.85}
+.blk b.h{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+.blk.def{background:#e9f4fb;border-color:#35A7E0}
+.blk.def b.h{color:#2488bb}
+.blk.law{background:#f0ebf8;border-color:#5B2E8C}
+.blk.law b.h{color:#5B2E8C}
+.blk.note{background:#fbe9f1;border-color:#D9538C}
+.blk.note b.h{color:#a8386b}
+.blk.warn{background:#f8e7e6;border-color:#a8383f}
+.blk.warn b.h{color:#8f2f36}
+.blk.think{background:#e9f5ee;border-color:#1f7a55}
+.blk.think b.h{color:#1f7a55}
+.blk ul{margin:4px 0 0;padding-inline-start:18px}
+.blk li{margin-bottom:5px}
+.ansdef{display:block;background:#e9f4fb;border-radius:8px;padding:4px 8px;margin-top:2px}
+
 @media screen and (max-width:540px){
   .sheet .head{grid-template-columns:1fr 1fr;gap:6px}
   .sheet .head .m{grid-column:1/-1;order:2;text-align:center;border-top:1px dashed #bbb;padding-top:4px}
@@ -832,6 +850,13 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     return groups;
   }
   function applyFont() { document.documentElement.style.setProperty('--fs', fontPx + 'px'); }
+  function classify(t) {
+    var x = String(t || '').trim();
+    if (/^(قانون|القانون|معادلة|المعادلة)/.test(x)) return 'law';
+    if (/^(ملحوظة|ملاحظة|تذكر|تنبيه)/.test(x)) return 'note';
+    if (/^(خطأ شائع|احذر|تحذير|خطأ)/.test(x)) return 'warn';
+    return '';
+  }
   function badge(q) {
     return '<span class="tag">' + TYPE_NAMES[q.type] + '</span><span class="lvl l' + lvl(q) + '">' + LEVELS[lvl(q)] + '</span>';
   }
@@ -1207,7 +1232,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
           else if (q.type === 'tf') a = q.a ? 'صح ✓' : 'خطأ ✗';
           else if (q.type === 'match') a = (q.pairs || []).map(function (p) { return esc(p[0]) + ' ← ' + esc(p[1]); }).join(' · ');
           else if (q.type === 'order') a = (q.items || []).map(esc).join(' ← ');
-          else a = esc(q.a);
+          else a = '<span class="ansdef">' + esc(q.a) + '</span>';
           h += '<div class="qi"><span class="n">' + (i + 1) + ')</span>' + a + '</div>';
         });
         h += '</div>';
@@ -1268,11 +1293,23 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
 
     if (state.tab === 'شرح') {
       html += '<div class="content"><h2>' + esc(l.title) + '</h2>' +
-        '<div class="lmeta">' + esc(gradeById(u.grade).label) + ' — ' + esc(u.term) + (l.page ? ' — صفحة ' + esc(l.page) : '') + '</div>' +
-        '<ul class="bullets">' + (l.summary || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+        '<div class="lmeta">' + esc(gradeById(u.grade).label) + ' — ' + esc(u.term) + (l.page ? ' — صفحة ' + esc(l.page) : '') + '</div>';
+      var plain = [];
+      (l.summary || []).forEach(function (s) {
+        var k = classify(s);
+        if (!k) { plain.push(s); return; }
+        if (plain.length) { html += '<ul class="bullets">' + plain.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; plain = []; }
+        var label = k === 'law' ? 'قانون / معادلة' : k === 'note' ? 'ملحوظة مهمة' : 'خطأ شائع';
+        html += '<div class="blk ' + k + '"><b class="h">' + label + '</b>' + esc(s) + '</div>';
+      });
+      if (plain.length) html += '<ul class="bullets">' + plain.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      if ((l.terms || []).length) {
+        html += '<div class="blk def"><b class="h">تعريفات ومصطلحات</b><ul>' +
+          l.terms.map(function (t) { return '<li><b>' + esc(t.t) + ':</b> ' + esc(t.d) + '</li>'; }).join('') + '</ul></div>';
+      }
       if ((l.steps || []).length) {
-        html += '<h3 class="sec" style="margin-top:16px">نشاط وتدريب</h3><ol class="steps">' +
-          l.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+        html += '<div class="blk think"><b class="h">أسئلة تفكير ونشاط</b><ul>' +
+          l.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>';
       }
       html += '</div><div class="row no-print" style="margin-top:14px">' +
         '<button class="btn primary" onclick="APP.setTab(\'تدرّب\')">ابدأ التدريب</button>' +
