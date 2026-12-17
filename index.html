@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5B2E8C">
-<!-- build: 2026-12-17 06:33 · Cairo 21px · types match+order -->
+<!-- build: 2026-12-17 06:36 · Cairo 21px · print breaks -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -254,6 +254,8 @@ h3.sec{font-size:16.5px;color:#2f8fc4;font-weight:800;margin:22px 4px 10px}
   .no-print{display:none!important}
   .wrap{max-width:none;padding:0}
   .sheet{border:0;border-radius:0;padding:0;margin:0;font-size:12.5pt;line-height:1.95}
+  .sheet .head,.sheet .qi,.sheet .qsec .st,.sheet table.mtable tr{break-inside:avoid;page-break-inside:avoid}
+  .sheet .qi{orphans:2;widows:2}
   .sheet .head{border-bottom-color:#000}
   .toast{display:none}
 }
