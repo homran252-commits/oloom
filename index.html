@@ -7,14 +7,14 @@
 <title>علوم بالمصري — إعدادي وبكالوريا</title>
 <style>
 :root{
-  --green-900:#0a3527; --green-800:#0f4a34; --green-700:#156148; --green-500:#1f8a63;
-  --gold:#c98a1e; --gold-soft:#fbf1dd;
-  --teal:#156148; --teal-dark:#0a3527; --teal-soft:#e9f2ec;
-  --amber:#c98a1e; --amber-soft:#fbf1dd;
-  --ink:#16211c; --mut:#5f7169; --line:#e3e1d7;
-  --bg:#f7f6f1; --card:#ffffff; --ok:#1d7a4f; --bad:#b8452f;
-  --fs:17px;
-  --acc:var(--green-700);
+  --teal:#0FA3A3; --teal-dark:#0b8686; --teal-soft:#e4f6f6;
+  --coral:#FF6B5A; --coral-dark:#ef5544; --coral-soft:#ffeeeb;
+  --amber:#FFC145; --amber-soft:#fff4dc;
+  --green-900:#0b8686; --green-800:#0FA3A3; --green-700:#0FA3A3; --green-500:#2bb8b8;
+  --gold:#FFC145; --gold-soft:#fff4dc;
+  --ink:#2B2B2B; --mut:#6b7370; --line:#ece6da;
+  --bg:#FFF9F0; --card:#ffffff; --ok:#1f9d6b; --bad:#e0503f;
+  --fs:17px; --acc:var(--teal);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -27,7 +27,7 @@ a{color:var(--teal);text-decoration:none}
 .wrap{max-width:780px;margin:0 auto;padding:0 14px 60px}
 
 /* top bar */
-.topbar{background:linear-gradient(135deg,var(--green-800),var(--green-900));color:#fff;border-bottom:3px solid var(--gold);
+.topbar{background:linear-gradient(135deg,#12b3b3,#0b8686);color:#fff;border-bottom:3px solid var(--amber);
   padding:14px 0 16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .topbar .wrap{display:flex;align-items:center;gap:10px;padding-bottom:0}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
@@ -50,24 +50,24 @@ a{color:var(--teal);text-decoration:none}
 .mode .ic{font-size:30px;line-height:1.2}
 .mode b{display:block;font-size:17px;margin-top:6px}
 .mode span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
-.mode.teacher{border-color:#cfe0d6;background:linear-gradient(180deg,#fff,#eef6f1);border-top:4px solid var(--green-500)}
-.mode.student{border-color:#f0e0c2;background:linear-gradient(180deg,#fff,#fdf6e9);border-top:4px solid var(--gold)}
+.mode.teacher{border-color:#cdeceb;background:linear-gradient(180deg,#fff,#f0fbfb);border-top:4px solid var(--teal)}
+.mode.student{border-color:#ffe6c9;background:linear-gradient(180deg,#fff,#fff7e9);border-top:4px solid var(--amber)}
 
 h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 
 .grades{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:18px;padding:16px 15px;
   cursor:pointer;display:block;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(10,53,39,.05)}
-.gcard.g1{--acc:#1f8a63}
-.gcard.g2{--acc:#2f6fb5}
-.gcard.g3{--acc:#7d5bb0}
-.gcard.s1{--acc:#c98a1e}
-.unit-head{border-top:4px solid var(--acc,#156148)}
+.gcard.g1{--acc:#0FA3A3}
+.gcard.g2{--acc:#12B5C9}
+.gcard.g3{--acc:#4AA8D8}
+.gcard.s1{--acc:#FF6B5A}
+.unit-head{border-top:4px solid var(--acc,#0FA3A3)}
 .gcard:active{transform:scale(.985)}
 .gcard .g-ic{font-size:24px}
 .gcard b{display:block;font-size:16px;margin-top:4px}
 .gcard small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
-.gcard .badge{position:absolute;top:10px;left:10px;background:var(--gold-soft);color:#8a5c10;
+.gcard .badge{position:absolute;top:10px;left:10px;background:var(--teal-soft);color:#0b8686;
   font-size:11.5px;border-radius:999px;padding:2px 9px}
 
 /* unit list */
@@ -81,7 +81,7 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 .lesson{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
   border-radius:16px;padding:14px 15px;margin-bottom:10px;cursor:pointer;box-shadow:0 1px 2px rgba(10,53,39,.04)}
 .lesson:active{background:#fafcfb}
-.lesson .num{width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:var(--teal);
+.lesson .num{width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:#0b8686;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:0 0 auto}
 .lesson .txt{flex:1;min-width:0}
 .lesson .txt b{display:block;font-size:15.5px;font-weight:600}
@@ -96,9 +96,9 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;
   padding:13px 18px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;width:100%}
-.btn.primary{background:var(--green-700);color:#fff}
-.btn.primary:active{background:var(--teal-dark)}
-.btn.amber{background:var(--gold);color:#fff}
+.btn.primary{background:var(--coral);color:#fff;box-shadow:0 2px 8px rgba(255,107,90,.28)}
+.btn.primary:active{background:var(--coral-dark)}
+.btn.amber{background:var(--amber);color:#3a2f14}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
 .btn.small{padding:9px 13px;font-size:14px;width:auto;border-radius:11px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -194,9 +194,9 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 /* badges, levels, footer */
 .tag{display:inline-block;background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:1px 9px;font-size:11.5px;margin-inline-end:5px}
 .lvl{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px}
-.lvl.l1{background:#e8f6ee;color:#1f7a4d}
-.lvl.l2{background:#fdf3e2;color:#9a6a12}
-.lvl.l3{background:#fdeae7;color:#a63a2c}
+.lvl.l1{background:#e4f6f6;color:#0b8686}
+.lvl.l2{background:#fff4dc;color:#8a6412}
+.lvl.l3{background:#ffeeeb;color:#c24636}
 .qbadges{margin-bottom:8px}
 .levels{display:flex;gap:6px;flex-wrap:wrap}
 .lvlbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13.5px;color:var(--mut);cursor:pointer}
@@ -206,7 +206,7 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 .printfoot{display:none}
 .sheet-foot{margin-top:16px;border-top:1px solid #000;padding-top:6px;text-align:center;font-size:11.5pt;color:#000}
 .verhead{margin:18px 0 8px;background:var(--teal-soft);color:var(--teal);border-radius:12px;padding:9px 12px;font-weight:600;font-size:14.5px}
-.shortage{margin-bottom:12px;background:#fdf3e2;color:#8a5a10;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.9}
+.shortage{margin-bottom:12px;background:#fff4dc;color:#7d5a10;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.9}
 .shortage span{color:#6b6b6b;font-size:12.5px}
 .qtag{font-weight:400;font-size:13px;color:#333}
 .lines{margin-top:4px}
