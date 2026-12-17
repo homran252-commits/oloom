@@ -212,6 +212,11 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 .lines{margin-top:4px}
 .lines i{display:block;border-bottom:1px dotted #000;height:18px}
 
+@media screen and (max-width:540px){
+  .sheet .head{grid-template-columns:1fr 1fr;gap:6px}
+  .sheet .head .m{grid-column:1/-1;order:2;text-align:center;border-top:1px dashed #bbb;padding-top:4px}
+  .sheet .head .r{order:1}.sheet .head .l{order:3}
+}
 @media (max-width:400px){
   .grades{grid-template-columns:1fr}
   .modes{grid-template-columns:1fr}
