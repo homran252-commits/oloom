@@ -182,13 +182,36 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 .fsbtns button{border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:32px;
   font-family:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 
+
+/* badges, levels, footer */
+.tag{display:inline-block;background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:1px 9px;font-size:11.5px;margin-inline-end:5px}
+.lvl{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px}
+.lvl.l1{background:#e8f6ee;color:#1f7a4d}
+.lvl.l2{background:#fdf3e2;color:#9a6a12}
+.lvl.l3{background:#fdeae7;color:#a63a2c}
+.qbadges{margin-bottom:8px}
+.levels{display:flex;gap:6px;flex-wrap:wrap}
+.lvlbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13.5px;color:var(--mut);cursor:pointer}
+.lvlbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.foot{max-width:780px;margin:26px auto 30px;padding:0 14px;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.9}
+.foot a{color:var(--teal)}
+.printfoot{display:none}
+.sheet-foot{margin-top:16px;border-top:1px solid #000;padding-top:6px;text-align:center;font-size:11.5pt;color:#000}
+.verhead{margin:18px 0 8px;background:var(--teal-soft);color:var(--teal);border-radius:12px;padding:9px 12px;font-weight:600;font-size:14.5px}
+.shortage{margin-bottom:12px;background:#fdf3e2;color:#8a5a10;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.9}
+.shortage span{color:#6b6b6b;font-size:12.5px}
+.qtag{font-weight:400;font-size:13px;color:#333}
+.lines{margin-top:4px}
+.lines i{display:block;border-bottom:1px dotted #000;height:18px}
+
 @media (max-width:400px){
   .grades{grid-template-columns:1fr}
   .modes{grid-template-columns:1fr}
 }
 
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:14mm 12mm 18mm}
+  .printfoot{display:block!important;position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:9.5pt;color:#000;border-top:1px solid #000;padding-top:3px;background:#fff}
   body{background:#fff;font-size:12.5pt}
   .no-print{display:none!important}
   .wrap{max-width:none;padding:0}
@@ -216,6 +239,8 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
   </div>
 </div>
 <div class="wrap" id="app"></div>
+<footer class="foot no-print" id="foot"></footer>
+<div class="printfoot" id="printfoot"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -525,6 +550,94 @@ window.UNITS.push.apply(window.UNITS, [{
 window.UNITS = window.UNITS || [];
 window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الترم الثاني","lessons":[{"id":"s1t2-1","title":"الغلاف الحيوي واستقراره","page":"3","summary":["الغلاف الحيوي هو الجزء من كوكب الأرض الذي توجد فيه الحياة، ويمتد من أعماق المحيطات إلى قمم الجبال.","يتكون من عوامل حيوية (النباتات والحيوانات والكائنات الدقيقة) وعوامل لاحيوية (الضوء والماء والحرارة والتربة والهواء).","تنظيم الحياة متدرج: الكائن الحي ثم الجماعة الحيوية ثم المجتمع الحيوي ثم المنطقة الحيوية ثم الغلاف الحيوي.","الكائنات ذاتية التغذية (المنتجة) قاعدة الهرم، والمستهلكة تحصل على غذائها من غيرها، والمحللة (بكتيريا وفطريات) تعيد المواد للبيئة.","ينتقل حوالي 10% فقط من الطاقة من مستوى غذائي للمستوى التالي، والباقي (90%) يُفقد."],"terms":[{"t":"العوامل الحيوية","d":"كل الكائنات الحية التي تؤثر في البيئة وتتأثر بها."},{"t":"العوامل اللاحيوية","d":"المكونات غير الحية في البيئة مثل الضوء والماء والتربة."},{"t":"ذاتية التغذية","d":"كائنات تحول المواد غير العضوية إلى مركبات عضوية (النباتات الخضراء والطحالب)."},{"t":"المحللات","d":"بكتيريا وفطريات تحلل بقايا الكائنات الميتة."},{"t":"الهرم البيئي","d":"نموذج يمثل الطاقة أو الأعداد أو الكتلة الحيوية في المستويات الغذائية."}],"steps":["اتبع الشكل: النبات ثم الحيوان العاشب ثم الحيوان المفترس لتوضيح انتقال الطاقة."],"questions":[{"type":"mcq","q":"الغلاف الحيوي هو:","o":["الجزء من الأرض الذي توجد فيه الحياة","طبقة الصخور فقط","طبقة الهواء فقط"],"a":0,"level":1,"page":"3"},{"type":"mcq","q":"من العوامل اللاحيوية:","o":["الضوء والماء والتربة","النباتات","البكتيريا"],"a":0,"level":1,"page":"4"},{"type":"mcq","q":"الكائنات التي تحلل بقايا الكائنات الميتة:","o":["البكتيريا والفطريات","الأسماك","الأرانب"],"a":0,"level":1,"page":"4"},{"type":"mcq","q":"الكائنات ذاتية التغذية تشكل:","o":["قاعدة الهرم","قمة الهرم","المحللات"],"a":0,"level":1,"page":"6"},{"type":"mcq","q":"نسبة الطاقة التي تنتقل من مستوى غذائي للتالي تقريبًا:","o":["10%","90%","50%"],"a":0,"level":2,"page":"7"},{"type":"mcq","q":"آكلات الأعشاب تسمى:","o":["مستهلكات أولية","مستهلكات ثانوية","منتجات"],"a":0,"level":1,"page":"6"},{"type":"tf","q":"عدد المفترسات الكبيرة أقل من عدد النباتات.","a":true,"level":2,"page":"8"},{"type":"tf","q":"الغلاف الحيوي يعمل بمعزل عن بقية أغلفة الأرض.","a":false,"level":1,"page":"3"},{"type":"order","q":"رتب المستويات من الأصغر للأكبر:","items":["الكائن الحي","الجماعة الحيوية","المجتمع الحيوي","الغلاف الحيوي"],"level":2,"page":"5"}]},{"id":"s1t2-2","title":"العمليات الحيوية واستقرار الغلاف الحيوي","page":"16","summary":["النقل والتنفس والإخراج من أهم العمليات الحيوية التي تحافظ على الاتزان.","في النبات: نسيج الخشب ينقل الماء والأملاح من التربة إلى الأوراق، ويدعم جدران أوعيته مادة الليجنين.","يصعد الماء بقوى التماسك (بين جزيئات الماء) والتلاصق (مع جدران الأوعية) وقوة الشد الناتجة عن النتح.","لزوجة الدم تتحكم في معدل تدفقه؛ وزيادة اللزوجة ترفع ضغط الدم.","التنفس الخلوي هو مصدر الطاقة لكل خلية. وإذا كان ΔH سالبة فالتفاعل طارد للحرارة."],"terms":[{"t":"نسيج الخشب","d":"ينقل الماء والأملاح المعدنية من التربة إلى الأوراق."},{"t":"الليجنين","d":"مادة صلبة تدعم جدران أوعية الخشب وتمنع انهيارها."},{"t":"قوى التماسك","d":"قوى تربط جزيئات الماء ببعضها."},{"t":"قوى التلاصق","d":"قوى تجاذب بين جزيئات الماء وجدران الأوعية."},{"t":"اللزوجة","d":"مقاومة السائل للتدفق، وتؤثر على ضغط الدم."}],"steps":["اختبر هل يتأثر معدل التنفس الخلوي بدرجة الحرارة باستخدام البذور المنبتة وماء الجير الرائق."],"questions":[{"type":"mcq","q":"المسؤول عن نقل الماء والأملاح من التربة للأوراق:","o":["نسيج الخشب","نسيج اللحاء","الورقة"],"a":0,"level":1,"page":"17"},{"type":"mcq","q":"المادة التي تدعم جدران أوعية الخشب:","o":["الليجنين","الجلوكوز","الكلوروفيل"],"a":0,"level":1,"page":"17"},{"type":"mcq","q":"القوى التي تربط جزيئات الماء ببعضها:","o":["التماسك","التلاصق","الجاذبية"],"a":0,"level":1,"page":"18"},{"type":"mcq","q":"القوى بين جزيئات الماء وجدران الأوعية:","o":["التلاصق","التماسك","النتح"],"a":0,"level":2,"page":"18"},{"type":"mcq","q":"إذا زادت لزوجة الدم فإن ضغط الدم:","o":["يرتفع","ينخفض","لا يتغير"],"a":0,"level":2,"page":"20"},{"type":"mcq","q":"التفاعل الذي قيمة ΔH فيه سالبة يكون:","o":["طاردًا للحرارة","ماصًّا للحرارة","متعادلًا"],"a":0,"level":3,"page":"24"},{"type":"tf","q":"نسيج الخشب ينقل الماء في اتجاه واحد من الجذور إلى الأوراق.","a":true,"level":2,"page":"17"},{"type":"tf","q":"يوجد في النبات قلب يدفع الماء داخل الأوعية.","a":false,"level":1,"page":"17"}]},{"id":"s1t2-3","title":"الإخراج والاتزان الداخلي","page":"28","summary":["الأيض هو مجموع التفاعلات الكيميائية في الجسم، وفيه بناء (تكوين مواد جديدة) وهدم (تكسير الجزيئات المعقدة للحصول على الطاقة).","ينتج عن الأيض فضلات مثل ثاني أكسيد الكربون والأمونيا واليوريا والماء الزائد والأملاح.","الإخراج إزالة الفضلات الأيضية والحفاظ على اتزان البيئة الداخلية.","الجلد يفرز الماء والأملاح بالغدد العرقية، والرئتان تطردان ثاني أكسيد الكربون وبخار الماء، والكبد مركز لمعالجة الفضلات.","الكليتان تنقيان الدم وتنتجان البول، وتتم في النفرونات عملية الترشيح ثم إعادة الامتصاص."],"terms":[{"t":"الأيض","d":"مجموع عمليات البناء والهدم في الجسم."},{"t":"اليوريا","d":"مادة تنتج من تحويل الأمونيا السامة إلى صورة أقل ضررًا."},{"t":"النفرون","d":"وحدة دقيقة في الكلية يتم فيها ترشيح الدم."},{"t":"إعادة الامتصاص","d":"إعادة المواد النافعة مثل الجلوكوز والماء إلى الدم."}],"steps":["ارسم مخطط الجهاز البولي وحدد أجزاءه."],"questions":[{"type":"mcq","q":"عملية الهدم:","o":["تكسير الجزيئات المعقدة للحصول على الطاقة","بناء مواد جديدة","إخراج الماء فقط"],"a":0,"level":1,"page":"28"},{"type":"mcq","q":"الأمونيا تنتج من:","o":["تكسير الأحماض الأمينية في الكبد","التنفس الخلوي","التعرق"],"a":0,"level":2,"page":"28"},{"type":"mcq","q":"العضو الذي يعالج الفضلات ويحول المواد السامة:","o":["الكبد","الرئة","المعدة"],"a":0,"level":1,"page":"28"},{"type":"mcq","q":"وحدة ترشيح الدم داخل الكلية:","o":["النفرون","الحالب","المثانة"],"a":0,"level":1,"page":"29"},{"type":"mcq","q":"ينتقل البول من الكلية إلى المثانة عبر:","o":["الحالبين","القناة البولية","الأمعاء"],"a":0,"level":2,"page":"29"},{"type":"tf","q":"الرئتان تطردان ثاني أكسيد الكربون وبخار الماء.","a":true,"level":1,"page":"28"},{"type":"tf","q":"الفضلات الأيضية دائمًا مواد نافعة للجسم.","a":false,"level":1,"page":"28"}]},{"id":"s1t2-4","title":"الإحساس والاستجابة","page":"38","summary":["الجهاز العصبي يستقبل المعلومات من الوسط المحيط ويعالجها ثم يصدر استجابات مناسبة.","يتكون من الجهاز العصبي المركزي (المخ والحبل الشوكي) والجهاز العصبي الطرفي (الأعصاب).","الخلية العصبية: جسم خلوي، زوائد شجيرية تستقبل الإشارات، ومحور عصبي ينقل الإشارة بعيدًا.","أنواع الخلايا العصبية: حسية، حركية، موصلة.","في وضع الراحة يكون السطح الخارجي للغشاء موجبًا والداخلي سالبًا (استقطاب) بفرق جهد حوالي 70 mV."],"terms":[{"t":"الجهاز العصبي المركزي","d":"المخ والحبل الشوكي."},{"t":"الزوائد الشجيرية","d":"امتدادات تستقبل الإشارات."},{"t":"المحور العصبي","d":"ينقل الإشارة بعيدًا عن الجسم الخلوي."},{"t":"جهد الغشاء","d":"فرق الجهد عبر غشاء الخلية العصبية."}],"steps":["صنف أمثلة للاستجابات إلى إرادية ولاإرادية."],"questions":[{"type":"mcq","q":"الجهاز العصبي المركزي يتكون من:","o":["المخ والحبل الشوكي","الأعصاب فقط","المخ فقط"],"a":0,"level":1,"page":"38"},{"type":"mcq","q":"الزوائد الشجيرية وظيفتها:","o":["استقبال الإشارات","نقل الإشارة بعيدًا","تخزين الطاقة"],"a":0,"level":1,"page":"38"},{"type":"mcq","q":"الخلايا العصبية التي تنقل الأوامر للعضلات والغدد:","o":["حركية","حسية","موصلة"],"a":0,"level":1,"page":"39"},{"type":"mcq","q":"الخلايا العصبية التي تنقل المعلومات من المستقبلات إلى المخ:","o":["حسية","حركية","موصلة"],"a":0,"level":1,"page":"39"},{"type":"mcq","q":"تركيز أيون الصوديوم Na+ يكون:","o":["أعلى خارج الخلية","أعلى داخل الخلية","متساويًا"],"a":0,"level":2,"page":"39"},{"type":"tf","q":"في وضع الراحة يكون السطح الداخلي للغشاء سالبًا.","a":true,"level":2,"page":"39"},{"type":"match","q":"وصّل:","pairs":[["حسية","تنقل المعلومات للجهاز المركزي"],["حركية","تنقل الأوامر للعضلات والغدد"],["موصلة","حلقة وصل بين الحسية والحركية"]],"level":2,"page":"39"}]},{"id":"s1t2-5","title":"تطبيقات النانو تكنولوجي","page":"45","summary":["النانو تكنولوجي هو التعامل مع المواد في أبعاد متناهية الصغر تقاس بالنانومتر.","كلمة نانو يونانية وتعني القزم، والنانومتر = جزء من مليار من المتر (10^-9 م).","من التطبيقات الطبية: كبسولات نانوية موجهة تستهدف الخلايا السرطانية فقط وتقلل الآثار الجانبية للعلاج."],"terms":[{"t":"نانو","d":"كلمة يونانية تعني القزم."},{"t":"النانومتر","d":"جزء من مليار من المتر."}],"steps":["قارن بين العلاج التقليدي للسرطان والعلاج بالنانو."],"questions":[{"type":"mcq","q":"النانومتر يساوي:","o":["10^-9 متر","10^-3 متر","10^9 متر"],"a":0,"level":1,"page":"45"},{"type":"mcq","q":"كلمة نانو معناها:","o":["القزم","العملاق","السريع"],"a":0,"level":1,"page":"45"},{"type":"mcq","q":"ميزة الكبسولات النانوية في علاج السرطان:","o":["تستهدف الخلايا السرطانية فقط","تقتل كل الخلايا","لا تحتاج دواء"],"a":0,"level":2,"page":"45"},{"type":"tf","q":"العلاج التقليدي للسرطان يسبب آثارًا جانبية شديدة للجسم كله.","a":true,"level":2,"page":"45"}]},{"id":"s1t2-6","title":"الغلاف الصخري واستقرار الأرض","page":"53","summary":["الغلاف الصخري أحد أغلفة الأرض، وهو ديناميكي يتغير مع الزمن.","تتكون الأرض من ثلاثة نطاقات: القشرة والوشاح واللب.","القشرة هي النطاق الخارجي الرقيق وتشكل حوالي 1% من حجم الكوكب.","القشرة القارية غنية بالسيليكا والألومنيوم (سيال) وكثافتها أقل، والقشرة المحيطية غنية بالسيليكا والماغنيسيوم (سيما) مع الحديد."],"terms":[{"t":"القشرة","d":"النطاق الخارجي الرقيق من الأرض."},{"t":"سيال","d":"تركيب القشرة القارية: سيليكا وألومنيوم."},{"t":"سيما","d":"تركيب القشرة المحيطية: سيليكا وماغنيسيوم."}],"steps":["ارسم طبقات الأرض."],"questions":[{"type":"mcq","q":"عدد النطاقات الرئيسية للأرض:","o":["ثلاثة","اثنان","أربعة"],"a":0,"level":1,"page":"53"},{"type":"mcq","q":"القشرة تشكل تقريبًا من حجم الكوكب:","o":["1%","50%","30%"],"a":0,"level":1,"page":"53"},{"type":"mcq","q":"القشرة القارية غنية بـ:","o":["السيليكا والألومنيوم","السيليكا والماغنيسيوم","الحديد فقط"],"a":0,"level":2,"page":"53"},{"type":"mcq","q":"كثافة القشرة القارية مقارنة بالمحيطية:","o":["أقل","أكبر","متساوية"],"a":0,"level":2,"page":"53"},{"type":"tf","q":"الغلاف الصخري ثابت لا يتغير.","a":false,"level":1,"page":"53"}]},{"id":"s1t2-7","title":"المواد المكونة للغلاف الصخري","page":"62","summary":["المعدن مادة صلبة موجودة في الطبيعة لها تركيب كيميائي ثابت أو شبه ثابت وبنية بلورية منتظمة.","الصلادة مقاومة المعدن للخدش وتقاس بمقياس موهس من 1 إلى 10.","الكوارتز صلادته حوالي 7 فيقاوم الخدش، والجبس لين جدًا (صلادته 2).","الصخور التي تحتوي معادن عالية الصلادة تكون أكثر مقاومة لعوامل التعرية، ويستخدم الجرانيت في البناء."],"terms":[{"t":"المعدن","d":"مادة صلبة طبيعية لها بنية بلورية منتظمة."},{"t":"الصلادة","d":"مقاومة المعدن أو الصخر للخدش."},{"t":"مقياس موهس","d":"يرتب المعادن من 1 إلى 10 حسب الصلادة."}],"steps":["رتب معادن مختلفة حسب قدرتها على خدش بعضها."],"questions":[{"type":"mcq","q":"مقياس موهس يقيس:","o":["الصلادة","الكثافة","اللون"],"a":0,"level":1,"page":"63"},{"type":"mcq","q":"الصلادة 1 على مقياس موهس تعني:","o":["الأقل صلادة","الأصلد","متوسطة"],"a":0,"level":1,"page":"63"},{"type":"mcq","q":"صلادة الكوارتز حوالي:","o":["7","2","10"],"a":0,"level":1,"page":"63"},{"type":"mcq","q":"المعدن اللين جدًا (صلادته 2):","o":["الجبس","الكوارتز","الجرانيت"],"a":0,"level":2,"page":"63"},{"type":"tf","q":"الصخور الغنية بمعادن عالية الصلادة أكثر مقاومة للتعرية.","a":true,"level":2,"page":"63"}]},{"id":"s1t2-8","title":"الغلاف الصخري واستدامة موارد الطاقة","page":"72","summary":["الغلاف الصخري مصدر الوقود الحفري (الفحم والبترول والغاز الطبيعي) والمعادن المشعة مثل اليورانيوم والطاقة الحرارية.","نظرية الأصل العضوي: البترول والغاز تكونا من بقايا كائنات بحرية دقيقة دُفنت في قيعان البحار منذ ملايين السنين.","بفعل الضغط والحرارة تحولت البقايا العضوية إلى مواد هيدروكربونية.","يتجمع البترول في طبقات صخرية غير منفذة على شكل قبة تسمى المصائد البترولية؛ البترول يطفو على الماء ويعلوه الغاز الطبيعي."],"terms":[{"t":"الوقود الحفري","d":"الفحم والبترول والغاز الطبيعي."},{"t":"المصائد البترولية","d":"تراكيب قبة من صخور غير منفذة يتجمع فيها البترول والغاز."}],"steps":["ابحث عن مصادر الطاقة المتجددة وغير المتجددة."],"questions":[{"type":"mcq","q":"من أنواع الوقود الحفري:","o":["الفحم والبترول والغاز الطبيعي","الشمس","الرياح"],"a":0,"level":1,"page":"72"},{"type":"mcq","q":"اليورانيوم معدن:","o":["مشع مصدر للطاقة النووية","غير مشع","غاز"],"a":0,"level":1,"page":"72"},{"type":"mcq","q":"يتكون البترول حسب نظرية الأصل العضوي من:","o":["بقايا كائنات بحرية دقيقة","الصخور النارية","الماء فقط"],"a":0,"level":2,"page":"72"},{"type":"mcq","q":"في المصيدة البترولية يعلو البترول:","o":["الغاز الطبيعي","الماء","الصخر"],"a":0,"level":2,"page":"73"},{"type":"tf","q":"البترول يوجد تحت ضغط مرتفع طافيًا على الماء.","a":true,"level":2,"page":"73"}]}]}]);
 
+/* data/extra.js */
+/* أسئلة إضافية: علّل / ماذا يحدث لو / مسائل / أسئلة على الرسم + مستوى صعب */
+(function () {
+  var U = window.UNITS || [];
+  function lesson(unitId, lessonId) {
+    for (var i = 0; i < U.length; i++) {
+      if (U[i].id !== unitId) continue;
+      for (var j = 0; j < U[i].lessons.length; j++) if (U[i].lessons[j].id === lessonId) return U[i].lessons[j];
+    }
+    return null;
+  }
+  function add(unitId, lessonId, qs) {
+    var l = lesson(unitId, lessonId);
+    if (!l) return;
+    l.questions = l.questions || [];
+    qs.forEach(function (q) { l.questions.push(q); });
+  }
+
+  /* أولى إعدادي — الترم الأول */
+  add('g1t1', 'g1t1-1', [
+    { type: 'reason', q: 'علل: الذرة متعادلة كهربيًا.', a: 'لأن عدد البروتونات الموجبة يساوي عدد الإلكترونات السالبة في الذرة.', level: 2 },
+    { type: 'whatif', q: 'ماذا يحدث لو اكتسبت ذرة متعادلة إلكترونًا إضافيًا؟', a: 'تصبح أيونًا سالبًا، لأن عدد الإلكترونات يزيد على عدد البروتونات.', level: 3 }
+  ]);
+  add('g1t1', 'g1t1-3', [
+    { type: 'calc', q: 'جسم كتلته 300 جرام وحجمه 60 سم3. احسب كثافته.', a: 'الكثافة = الكتلة ÷ الحجم = 300 ÷ 60 = 5 جم/سم3.', level: 3 }
+  ]);
+  add('g1t1', 'g1t1-5', [
+    { type: 'figure', q: 'الشكل يوضح كرتين مشحونتين بشحنتين متماثلتين ومعلقتين بخيطين. ما نوع القوة بينهما؟ ولماذا؟', a: 'قوة تنافر، لأن الشحنتين متماثلتان، وتزداد بزيادة مقدار الشحنة وتقل بزيادة المسافة بينهما.', level: 2 }
+  ]);
+  add('g1t1', 'g1t1-7', [
+    { type: 'reason', q: 'علل: وزن الجسم على سطح القمر أقل من وزنه على سطح الأرض.', a: 'لأن عجلة الجاذبية على القمر أقل من الأرض، والوزن يتناسب طرديًا مع عجلة الجاذبية.', level: 3 }
+  ]);
+  add('g1t1', 'g1t1-11', [
+    { type: 'whatif', q: 'ماذا يحدث لو توقفت الأرض عن الدوران حول الشمس؟', a: 'تفقد مسارها المداري وتتحرك في خط مستقيم، فيختل تعاقب الفصول ودورة الحياة على سطحها.', level: 3 }
+  ]);
+
+  /* تانية إعدادي — الترم الأول */
+  add('g2t1', 'g2t1-3', [
+    { type: 'reason', q: 'علل: يبرد الجسم عند تبخر الماء من سطحه.', a: 'لأن الجزيئات الأعلى طاقة تترك السطح، فينخفض متوسط طاقة الجزيئات الباقية فتقل درجة حرارة الجسم.', level: 3 }
+  ]);
+  add('g2t1', 'g2t1-6', [
+    { type: 'calc', q: 'احسب كمية الحرارة اللازمة لرفع درجة حرارة 2 كجم من الماء من 20 إلى 30 درجة مئوية (الحرارة النوعية للماء 4200 جول/كجم.درجة).', a: 'كمية الحرارة = الكتلة × الحرارة النوعية × فرق الدرجات = 2 × 4200 × 10 = 84000 جول.', level: 3 }
+  ]);
+  add('g2t1', 'g2t1-8', [
+    { type: 'whatif', q: 'ماذا يحدث لو سخّنا كربونات النحاس تسخينًا شديدًا؟', a: 'تتحلل حراريًا إلى أكسيد النحاس الأسود وينطلق غاز ثاني أكسيد الكربون.', level: 2 }
+  ]);
+  add('g2t1', 'g2t1-10', [
+    { type: 'reason', q: 'علل: لا يمكن الاستغناء عن الماء في الغذاء.', a: 'لأن الماء وسط لجميع التفاعلات الحيوية، وينقل المواد الغذائية، وينظم درجة حرارة الجسم.', level: 2 }
+  ]);
+  add('g2t1', 'g2t1-13', [
+    { type: 'figure', q: 'الشكل يوضح تعرية سفح جبل بعد سقوط الأمطار. اذكر عاملين مسؤولين عن ذلك.', a: 'الماء الجاري وحبيبات الرمل المحمولة معه، وضعف الغطاء النباتي الذي يثبت التربة.', level: 2 }
+  ]);
+
+  /* تالتة إعدادي — الترم الأول */
+  add('g3t1', 'g3t1-1', [
+    { type: 'reason', q: 'علل: لا يحدث تفاعل بين النحاس وحمض الهيدروكلوريك المخفف.', a: 'لأن النحاس أقل نشاطًا من الهيدروجين في سلسلة النشاط الكيميائي، فلا يحل محله.', level: 2 }
+  ]);
+  add('g3t1', 'g3t1-4', [
+    { type: 'calc', q: 'موصل مقاومته 12 أوم ويمر به تيار شدته 0.5 أمبير. احسب فرق الجهد بين طرفيه.', a: 'فرق الجهد = شدة التيار × المقاومة = 0.5 × 12 = 6 فولت.', level: 3 }
+  ]);
+  add('g3t1', 'g3t1-5', [
+    { type: 'whatif', q: 'ماذا يحدث لو أضفنا مصباحًا آخر على التوالي في دائرة بها مصابيح موصلة على التوالي؟', a: 'تزيد المقاومة الكلية فتقل شدة التيار ويقل إضاءة المصابيح كلها.', level: 3 }
+  ]);
+  add('g3t1', 'g3t1-7', [
+    { type: 'figure', q: 'الشكل يوضح مربع بانيت لتزاوج فردين طرازهما الجيني Tt × Tt. ما نسبة الطراز المظهري السائد إلى المتنحي في الأبناء؟', a: 'النسبة 3 : 1، أي 75% صفة سائدة و25% صفة متنحية.', level: 3 }
+  ]);
+  add('g3t1', 'g3t1-9', [
+    { type: 'whatif', q: 'ماذا يحدث لو مات كائن ودفن في بيئة سريعة التحلل بدون رواسب تحيط به؟', a: 'يتحلل تمامًا ولا تتكون له حفرية، فلا يبقى له أثر في السجل الحفري.', level: 2 }
+  ]);
+
+  /* أولى ثانوي — الترم الأول */
+  add('s1t1', 's1t1-2', [
+    { type: 'reason', q: 'علل: الماء مذيب جيد للمركبات الأيونية.', a: 'لأن قطبية جزيئات الماء تجذب أيونات المركب وتفصلها عن بعضها وتحيط بكل أيون (التميؤ).', level: 2 }
+  ]);
+  add('s1t1', 's1t1-3', [
+    { type: 'calc', q: 'احسب كتلة 200 سم3 من الماء النقي عند 4 درجات مئوية (كثافة الماء 1 جم/سم3).', a: 'الكتلة = الكثافة × الحجم = 1 × 200 = 200 جرام.', level: 3 }
+  ]);
+  add('s1t1', 's1t1-6', [
+    { type: 'figure', q: 'الشكل يوضح سمكة بجسم انسيابي وزعانف وخياشيم. اذكر ثلاث تكيفات تركيبية ووظيفة كل منها.', a: 'الجسم الانسيابي يقلل مقاومة الماء للحركة، والخياشيم تستخلص الأكسجين الذائب، والزعانف أعضاء الحركة والتوجيه.', level: 2 }
+  ]);
+  add('s1t1', 's1t1-9', [
+    { type: 'calc', q: 'احسب الضغط الكلي عند عمق 30 مترًا تحت سطح البحر، علمًا بأن الضغط الجوي ضغط جوي واحد وأن الضغط يزيد ضغطًا جويًا كل 10 أمتار.', a: 'ضغط الماء = 30 ÷ 10 = 3 ضغوط جوية، والضغط الكلي = 1 + 3 = 4 ضغوط جوية.', level: 3 }
+  ]);
+  add('s1t1', 's1t1-13', [
+    { type: 'calc', q: 'حوّل درجة حرارة 25 مئوية إلى كلفن وإلى فهرنهايت.', a: 'كلفن = 25 + 273 = 298 كلفن. فهرنهايت = (1.8 × 25) + 32 = 77 فهرنهايت.', level: 3 }
+  ]);
+})();
+
 /* app.js */
 /* علوم بالمصري — تطبيق بسيط بدون أي مكتبات خارجية */
 (function () {
@@ -539,22 +652,35 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     { id: 's1', label: 'الصف الأول الثانوي', short: 'أولى ثانوي — بكالوريا', ic: '🎓' }
   ];
 
+  var TYPES = ['mcq', 'fill', 'tf', 'match', 'reason', 'whatif', 'calc', 'figure'];
   var TYPE_TITLES = {
     mcq: 'اختر الإجابة الصحيحة مما بين الأقواس:',
     fill: 'أكمل ما يأتي باختيار ما يناسب الفراغ:',
     tf: 'ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة:',
     match: 'صل بين العمود (أ) وما يناسبه من العمود (ب):',
-    order: 'أعد ترتيب ما يأتي ترتيبًا صحيحًا:'
+    reason: 'علل لما يأتي:',
+    whatif: 'ماذا يحدث لو ...؟',
+    calc: 'أجب عن المسائل الآتية:',
+    figure: 'أجب عن الأسئلة الآتية على الرسم:'
   };
-  var TYPE_NAMES = { mcq: 'اختيار من متعدد', fill: 'أكمل', tf: 'صح وخطأ', match: 'توصيل', order: 'ترتيب' };
+  var TYPE_NAMES = {
+    mcq: 'اختيار من متعدد', fill: 'إكمال', tf: 'صواب وخطأ', match: 'توصيل',
+    reason: 'علّل', whatif: 'ماذا يحدث لو', calc: 'مسألة حسابية', figure: 'سؤال على الرسم'
+  };
+  var OPEN_TYPES = { reason: 1, whatif: 1, calc: 1, figure: 1 };
+  var LEVELS = { 1: 'سهل', 2: 'متوسط', 3: 'صعب' };
   var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+
+  function isOpen(t) { return !!OPEN_TYPES[t]; }
+  function filterLevel(qs) { return (qs || []).filter(function (q) { return !state.level || lvl(q) === state.level; }); }
+  function lvl(q) { var n = parseInt(q.level, 10); return n === 3 ? 3 : (n === 1 ? 1 : 2); }
 
   /* ---------- storage ---------- */
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var settings = Object.assign({
-    school: '', teacher: '', duration: 'ساعة واحدة', marks: 2, answers: true, shuffle: true
+    school: '', teacher: '', owner: 'أ. حسام عمران', duration: 'ساعة واحدة', marks: 2, answers: true, shuffle: true, order: 'level'
   }, load('oloom_settings', {}));
   var progress = load('oloom_progress', {});
   var fontPx = load('oloom_font', 17);
@@ -594,21 +720,20 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     return groups;
   }
   function applyFont() { document.documentElement.style.setProperty('--fs', fontPx + 'px'); }
+  function badge(q) {
+    return '<span class="tag">' + TYPE_NAMES[q.type] + '</span><span class="lvl l' + lvl(q) + '">' + LEVELS[lvl(q)] + '</span>';
+  }
 
-  var state = {
-    unit: null, lesson: null, tab: 'شرح',
-    sel: {}, exam: null, practice: null, quiz: null
-  };
-
+  var state = { unit: null, lesson: null, tab: 'شرح', sel: {}, exam: null, exams: null, practice: null, quiz: null, level: 0 };
   var app = document.getElementById('app');
 
   /* ---------- routing ---------- */
   function parse() { return (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean); }
-
   function render() {
     var p = parse();
     document.getElementById('backBtn').style.display = p.length ? 'inline-block' : 'none';
     window.scrollTo(0, 0);
+    drawFooter();
     if (!p.length) return viewHome();
     if (p[0] === 't') {
       if (p.length === 1) return viewModeGrades('teacher');
@@ -622,7 +747,30 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     }
     if (p[0] === 'l') return viewLesson(p[1], p[2]);
     if (p[0] === 'exam') return viewExam();
+    if (p[0] === 'rights') return viewRights();
     viewHome();
+  }
+
+  var PUBLISHED = '17 ديسمبر 2026';
+
+  function drawFooter() {
+    var f = document.getElementById('foot');
+    if (f) f.innerHTML = '<div>إعداد: ' + esc(settings.owner || 'أ. حسام عمران') + ' · ' + ownerLine() + '</div><div><a href="#/rights">حقوق الملكية</a> · نُشرت المنصة في ' + PUBLISHED + '</div>';
+    var pf = document.getElementById('printfoot');
+    if (pf) pf.innerHTML = ownerLine() + ' · ' + esc(settings.school || '') + ' · نُشرت ' + PUBLISHED;
+  }
+
+  function viewRights() {
+    app.innerHTML = '<div class="content"><h2>حقوق الملكية</h2>' +
+      '<p>كل المحتوى العلمي في «علوم بالمصري» — الشرح والمصطلحات وبنك الأسئلة ونماذج الامتحانات — من إعداد ' +
+      esc(settings.owner || 'صاحب المنصة') + '، ومخصص لطلابه.</p>' +
+      '<ul class="bullets">' +
+      '<li>الاستخدام مسموح للطلاب وأولياء الأمور للمذاكرة والتدريب.</li>' +
+      '<li>إعادة نشر المحتوى أو بيعه أو استخدامه في منصة أو قناة أخرى يحتاج إذنًا مسبقًا.</li>' +
+      '<li>المحتوى مبني على مناهج وزارة التربية والتعليم، وحقوق الأسئلة والصياغة محفوظة لصاحب المنصة.</li>' +
+      '</ul>' +
+      '<p style="color:var(--mut);font-size:14px">نُشرت المنصة أول مرة في ' + PUBLISHED + '، وللتواصل بخصوص الاستخدام: من خلال قناة «علوم بالمصري».</p>' +
+      '<div class="sheet-foot" style="margin-top:16px">' + ownerLine() + '</div></div>';
   }
 
   /* ---------- home ---------- */
@@ -630,11 +778,9 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     var totalQ = 0, totalL = 0;
     UNITS.forEach(function (u) { totalL += u.lessons.length; totalQ += countQ(u); });
     app.innerHTML = '' +
-      '<div class="hero">' +
-      '<h2>علوم بالمصري</h2>' +
+      '<div class="hero"><h2>علوم بالمصري</h2>' +
       '<p>شرح الدروس وبنك أسئلة وامتحانات جاهزة للطباعة لطلاب الإعدادي وأولى ثانوي. تفتح من أي موبايل بدون تحميل وبدون تسجيل.</p>' +
-      '<div class="chips"><span class="chip">' + totalL + ' درس</span><span class="chip">' + totalQ + ' سؤال</span><span class="chip amber">امتحان في دقيقة</span></div>' +
-      '</div>' +
+      '<div class="chips"><span class="chip">' + totalL + ' درس</span><span class="chip">' + totalQ + ' سؤال</span><span class="chip amber">امتحان في دقيقة</span></div></div>' +
       '<div class="modes">' +
       '<a class="mode teacher" href="#/t"><div class="ic">🧑‍🏫</div><b>أنا المدرس</b><span>بنك أسئلة وامتحان مطبوع</span></a>' +
       '<a class="mode student" href="#/s"><div class="ic">🎒</div><b>أنا طالب</b><span>شرح وتدريب واختبار</span></a>' +
@@ -657,7 +803,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   function viewModeGrades(mode) {
     var teacher = mode === 'teacher';
     app.innerHTML = '<div class="hero"><h2>' + (teacher ? 'وضع المدرس' : 'وضع الطالب') + '</h2>' +
-      '<p>' + (teacher ? 'اختار الصف، حدد الدروس، وطلّع امتحان مطبوع مع نموذج الإجابة.'
+      '<p>' + (teacher ? 'اختار الصف، حدد الدروس، اختار أنواع الأسئلة وصعوبتها، وطلّع امتحان مطبوع مع نموذج الإجابة.'
         : 'اختار الصف، افتح الدرس، وذاكر أو اختبر نفسك.') + '</p></div>' +
       '<div class="grades">' + gradeCards(mode) + '</div>';
   }
@@ -668,16 +814,13 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     var us = unitsOfGrade(gid);
     var html = '<div class="hero"><h2>' + esc(g.label) + '</h2><p>' +
       (mode === 'teacher' ? 'اختار الترم اللي تحضّر منه الامتحان.' : 'اختار الترم.') + '</p></div>';
-    if (!us.length) {
-      html += '<div class="empty">المحتوى ده لسه بيتجهز.</div>';
-    } else {
-      html += us.map(function (u) {
-        return '<a class="lesson" href="#/' + (mode === 'teacher' ? 't' : 's') + '/u/' + u.id + '">' +
-          '<div class="num">📘</div><div class="txt"><b>' + esc(u.term) + '</b>' +
-          '<small>' + u.lessons.length + ' درس · ' + countQ(u) + ' سؤال</small></div>' +
-          '<div class="go">›</div></a>';
-      }).join('');
-    }
+    if (!us.length) html += '<div class="empty">المحتوى ده لسه بيتجهز.</div>';
+    else html += us.map(function (u) {
+      return '<a class="lesson" href="#/' + (mode === 'teacher' ? 't' : 's') + '/u/' + u.id + '">' +
+        '<div class="num">📘</div><div class="txt"><b>' + esc(u.term) + '</b>' +
+        '<small>' + u.lessons.length + ' درس · ' + countQ(u) + ' سؤال</small></div>' +
+        '<div class="go">›</div></a>';
+    }).join('');
     app.innerHTML = html;
   }
 
@@ -686,12 +829,12 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     if (!state.sel[unitId]) state.sel[unitId] = unitById(unitId).lessons.map(function (l) { return l.id; });
     return state.sel[unitId];
   }
-
-  function countByType(u, ids) {
-    var c = { mcq: 0, fill: 0, tf: 0, match: 0, order: 0 };
+  function counts(u, ids) {
+    var c = { type: {}, level: { 1: 0, 2: 0, 3: 0 } };
+    TYPES.forEach(function (t) { c.type[t] = 0; });
     u.lessons.forEach(function (l) {
       if (ids && ids.indexOf(l.id) < 0) return;
-      (l.questions || []).forEach(function (q) { if (c[q.type] != null) c[q.type]++; });
+      (l.questions || []).forEach(function (q) { if (c.type[q.type] != null) c.type[q.type]++; c.level[lvl(q)]++; });
     });
     return c;
   }
@@ -704,8 +847,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
       '<div class="meta">حدد الدروس اللي هيطلع منها الامتحان</div>' +
       '<div class="row" style="margin-top:12px">' +
       '<button class="btn ghost small" onclick="APP.selectAll(\'' + unitId + '\',1)">تحديد الكل</button>' +
-      '<button class="btn ghost small" onclick="APP.selectAll(\'' + unitId + '\',0)">مسح التحديد</button>' +
-      '</div></div>';
+      '<button class="btn ghost small" onclick="APP.selectAll(\'' + unitId + '\',0)">مسح التحديد</button></div></div>';
 
     groupedLessons(u).forEach(function (grp) {
       html += '<h3 class="sec">' + esc(grp.name) + '</h3>';
@@ -714,40 +856,51 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
         html += '<div class="lesson ' + (on ? 'sel' : '') + '" onclick="APP.toggleLesson(\'' + unitId + '\',\'' + l.id + '\')">' +
           '<div class="box">' + (on ? '✓' : '') + '</div>' +
           '<div class="txt"><b>' + esc(l.title) + '</b><small>' + (l.questions || []).length + ' سؤال' + (l.page ? ' · صفحة ' + esc(l.page) : '') + '</small></div>' +
-          '<button class="btn ghost small" onclick="event.stopPropagation();APP.showBank(\'' + unitId + '\',\'' + l.id + '\')">الأسئلة</button>' +
-          '</div>';
+          '<button class="btn ghost small" onclick="event.stopPropagation();APP.showBank(\'' + unitId + '\',\'' + l.id + '\')">الأسئلة</button></div>';
       });
     });
 
-    var c = countByType(u, sel);
+    var c = counts(u, sel);
     html += '<div class="panel" style="margin-top:16px"><h4>إعداد ورقة الامتحان</h4>' +
       '<div class="grid2">' +
       '<div class="field"><label>اسم المعهد / المدرسة</label><input id="setSchool" value="' + esc(settings.school) + '" placeholder="مثال: معهد الشيخ شبل الإعدادي"></div>' +
       '<div class="field"><label>اسم المدرس (اختياري)</label><input id="setTeacher" value="' + esc(settings.teacher) + '" placeholder="اسمك"></div>' +
       '</div>' +
+      '<div class="field"><label>اسم صاحب الحقوق (يظهر في رأس الورقة والتذييل)</label><input id="setOwner" value="' + esc(settings.owner) + '" placeholder="اتركه فاضي لو مش عايز اسم"></div>' +
       '<div class="grid3">' +
       '<div class="field"><label>الزمن</label><input id="setDuration" value="' + esc(settings.duration) + '"></div>' +
       '<div class="field"><label>درجة كل سؤال</label><input id="setMarks" type="number" min="1" max="10" value="' + settings.marks + '"></div>' +
-      '<div class="field"><label>اختيار من متعدد</label><input id="c_mcq" type="number" min="0" max="' + c.mcq + '" value="' + Math.min(c.mcq, 10) + '"></div>' +
-      '</div>' +
-      '<div class="grid3">' +
-      '<div class="field"><label>أكمل</label><input id="c_fill" type="number" min="0" max="' + c.fill + '" value="' + Math.min(c.fill, 4) + '"></div>' +
-      '<div class="field"><label>صح وخطأ</label><input id="c_tf" type="number" min="0" max="' + c.tf + '" value="' + Math.min(c.tf, 5) + '"></div>' +
-      '<div class="field"><label>توصيل</label><input id="c_match" type="number" min="0" max="' + c.match + '" value="' + Math.min(c.match, 1) + '"></div>' +
-      '</div>' +
-      '<div class="hint">المتاح من الدروس المحددة: ' + c.mcq + ' اختيار · ' + c.fill + ' أكمل · ' + c.tf + ' صح وخطأ · ' + c.match + ' توصيل</div>' +
-      '<div class="row" style="margin-top:12px"><button class="btn primary" onclick="APP.buildExam(\'' + unitId + '\')">توليد الامتحان</button></div>' +
+      '<div class="field"><label>ترتيب الورقة</label><select id="setOrder">' +
+      '<option value="level"' + (settings.order === 'level' ? ' selected' : '') + '>من الأسهل للأصعب</option>' +
+      '<option value="type"' + (settings.order === 'type' ? ' selected' : '') + '>حسب نوع السؤال</option></select></div>' +
       '</div>';
+
+    html += '<h4 style="margin-top:6px">عدد الأسئلة من كل نوع</h4><div class="grid2">' +
+      TYPES.map(function (t) {
+        var max = c.type[t] || 0;
+        return '<div class="field"><label>' + TYPE_NAMES[t] + ' <span style="color:var(--mut)">(متاح ' + max + ')</span></label>' +
+          '<input id="c_' + t + '" type="number" min="0" max="' + max + '" value="' + Math.min(max, t === 'mcq' ? 10 : t === 'tf' ? 5 : 3) + '"></div>';
+      }).join('') + '</div>';
+
+    html += '<h4 style="margin-top:6px">أقصى عدد من كل مستوى</h4><div class="grid3">' +
+      [1, 2, 3].map(function (k) {
+        return '<div class="field"><label>' + LEVELS[k] + ' <span style="color:var(--mut)">(متاح ' + c.level[k] + ')</span></label>' +
+          '<input id="l_' + k + '" type="number" min="0" max="' + c.level[k] + '" value="' + c.level[k] + '"></div>';
+      }).join('') + '</div>' +
+      '<div class="hint">الأسئلة في الورقة بتترتب من الأسهل للأصعب، ونموذج الإجابة بنفس الترتيب.</div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" onclick="APP.buildExam(\'' + unitId + '\')">توليد الامتحان</button>' +
+      '<button class="btn ghost" onclick="APP.buildPair(\'' + unitId + '\')">نسختين: متوسط + صعب</button></div>' +
+      '<div class="hint">«نسختين» بتعمل ورقتين من نفس الدروس: واحدة مستوى متوسط وواحدة مستوى صعب لنفس الفصل.</div></div>';
+
     app.innerHTML = html;
   }
 
   function showBank(unitId, lessonId) {
     var u = unitById(unitId), l = lessonById(u, lessonId);
-    var html = '<div class="content"><h2>' + esc(l.title) + '</h2>' +
-      '<div class="lmeta">بنك أسئلة الدرس — ' + l.questions.length + ' سؤال</div>';
+    var html = '<div class="content"><h2>' + esc(l.title) + '</h2><div class="lmeta">بنك أسئلة الدرس — ' + l.questions.length + ' سؤال</div>';
     l.questions.forEach(function (q, i) {
       html += '<div style="padding:12px 0;border-bottom:1px solid var(--line)">' +
-        '<div class="qtext">' + (i + 1) + '. ' + esc(q.q) + '</div>' + answerHtml(q) + '</div>';
+        '<div class="qtext">' + (i + 1) + '. ' + esc(q.q) + ' ' + badge(q) + '</div>' + answerHtml(q) + '</div>';
     });
     html += '</div><div style="height:14px"></div><button class="btn ghost" onclick="history.back()">رجوع</button>';
     app.innerHTML = html;
@@ -763,77 +916,166 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     if (q.type === 'tf') return '<div style="font-size:14px;color:var(--ok);font-weight:700">الإجابة: ' + (q.a ? 'صح ✓' : 'خطأ ✗') + '</div>';
     if (q.type === 'match') return '<div style="font-size:14px">' + (q.pairs || []).map(function (p) { return esc(p[0]) + ' ← ' + esc(p[1]); }).join('<br>') + '</div>';
     if (q.type === 'order') return '<div style="font-size:14px">' + (q.items || []).map(function (t, i) { return (i + 1) + '. ' + esc(t); }).join('<br>') + '</div>';
-    return '';
+    return '<div class="feedback ok" style="margin-top:6px">' + esc(q.a) + '</div>';
   }
 
   /* ---------- exam ---------- */
-  function buildExam(unitId) {
-    var u = unitById(unitId), g = gradeById(u.grade), sel = selFor(unitId);
-    if (!sel.length) { toast('اختار درس واحد على الأقل'); return; }
-
-    settings.school = (document.getElementById('setSchool') || {}).value || '';
-    settings.teacher = (document.getElementById('setTeacher') || {}).value || '';
-    settings.duration = (document.getElementById('setDuration') || {}).value || 'ساعة';
-    settings.marks = Math.max(1, parseInt((document.getElementById('setMarks') || {}).value, 10) || 2);
-    save('oloom_settings', settings);
-
-    function grab(type) {
-      var max = parseInt((document.getElementById('c_' + type) || {}).value, 10) || 0;
-      var pool = [];
-      u.lessons.forEach(function (l) {
-        if (sel.indexOf(l.id) < 0) return;
-        (l.questions || []).forEach(function (q) { if (q.type === type) pool.push(q); });
+  function collectPool(u, sel, type, onlyLevel) {
+    var pool = [];
+    u.lessons.forEach(function (l) {
+      if (sel.indexOf(l.id) < 0) return;
+      (l.questions || []).forEach(function (q) {
+        if (q.type !== type) return;
+        if (onlyLevel && lvl(q) !== onlyLevel) return;
+        pool.push(q);
       });
-      if (settings.shuffle) pool = shuffle(pool);
-      return pool.slice(0, Math.max(0, max));
-    }
+    });
+    return pool;
+  }
+
+  function makeExam(unitId, onlyLevel) {
+    var u = unitById(unitId), g = gradeById(u.grade), sel = selFor(unitId);
+    var caps = {};
+    [1, 2, 3].forEach(function (k) {
+      caps[k] = onlyLevel ? (k === onlyLevel ? 999 : 0) : (parseInt((document.getElementById('l_' + k) || {}).value, 10) || 0);
+    });
+
+    var picked = [], shortages = [];
+    TYPES.forEach(function (t) {
+      var want = parseInt((document.getElementById('c_' + t) || {}).value, 10) || 0;
+      if (want <= 0) return;
+      var pool = collectPool(u, sel, t, onlyLevel);
+      pool = settings.shuffle ? shuffle(pool) : pool.slice();
+      var chosen = [];
+      [1, 2, 3].forEach(function (k) {
+        if (chosen.length >= want) return;
+        var atLevel = pool.filter(function (q) { return lvl(q) === k && chosen.indexOf(q) < 0; });
+        var room = Math.min(want - chosen.length, Math.max(0, caps[k] - countLevel(chosen, k)), atLevel.length);
+        for (var i = 0; i < room; i++) chosen.push(atLevel[i]);
+      });
+      if (chosen.length < want) {
+        shortages.push(TYPE_NAMES[t] + ': طلبت ' + want + ' والمتاح ' + chosen.length +
+          (onlyLevel ? ' في مستوى ' + LEVELS[onlyLevel] : ''));
+      }
+      chosen.forEach(function (q) { picked.push(q); });
+    });
+
+    if (!picked.length) return { exam: null, shortages: shortages };
 
     var sections = [];
-    ['mcq', 'fill', 'tf', 'match'].forEach(function (t) {
-      var items = grab(t);
-      if (items.length) sections.push({ type: t, items: items });
-    });
-    if (!sections.length) { toast('مفيش أسئلة في الدروس المحددة'); return; }
+    if (settings.order === 'type') {
+      TYPES.forEach(function (t) {
+        var items = picked.filter(function (q) { return q.type === t; });
+        if (!items.length) return;
+        items.sort(function (a, b) { return lvl(a) - lvl(b); });
+        sections.push({ type: t, level: null, items: items });
+      });
+    } else {
+      [1, 2, 3].forEach(function (k) {
+        var items = picked.filter(function (q) { return lvl(q) === k; });
+        if (!items.length) return;
+        items.sort(function (a, b) { return TYPES.indexOf(a.type) - TYPES.indexOf(b.type); });
+        sections.push({ type: null, level: k, items: items });
+      });
+    }
 
-    var total = sections.reduce(function (s, sec) { return s + sec.items.length; }, 0);
-    state.exam = {
-      unitId: unitId, sections: sections, total: total,
-      marks: settings.marks, totalMarks: total * settings.marks,
-      school: settings.school, teacher: settings.teacher, duration: settings.duration,
-      answers: settings.answers, gradeLabel: g.label, term: u.term
+    return {
+      shortages: shortages,
+      exam: {
+        unitId: unitId, sections: sections, total: picked.length,
+        marks: settings.marks, totalMarks: picked.length * settings.marks,
+        school: settings.school, teacher: settings.teacher, duration: settings.duration,
+        answers: settings.answers, gradeLabel: g.label, term: u.term, order: settings.order,
+        onlyLevel: onlyLevel || null
+      }
     };
+  }
+
+  function readSettings() {
+    settings.school = (document.getElementById('setSchool') || {}).value || '';
+    settings.teacher = (document.getElementById('setTeacher') || {}).value || '';
+    settings.owner = (document.getElementById('setOwner') || {}).value || '';
+    settings.duration = (document.getElementById('setDuration') || {}).value || 'ساعة';
+    settings.marks = Math.max(1, parseInt((document.getElementById('setMarks') || {}).value, 10) || 2);
+    settings.order = (document.getElementById('setOrder') || {}).value || 'level';
+    save('oloom_settings', settings);
+    drawFooter();
+  }
+
+  function buildExam(unitId) {
+    var u = unitById(unitId), sel = selFor(unitId);
+    if (!sel.length) { toast('اختار درس واحد على الأقل'); return; }
+    readSettings();
+    var r = makeExam(unitId, null);
+    if (!r.exam) { toast('مفيش أسئلة بالعدد اللي اخترته'); state.exams = null; return; }
+    state.exams = [{ label: 'نسخة واحدة', exam: r.exam, shortages: r.shortages }];
     location.hash = '#/exam';
   }
 
+  function buildPair(unitId) {
+    var u = unitById(unitId), sel = selFor(unitId);
+    if (!sel.length) { toast('اختار درس واحد على الأقل'); return; }
+    readSettings();
+    var mid = makeExam(unitId, 2), hard = makeExam(unitId, 3);
+    var out = [];
+    if (mid.exam) out.push({ label: 'النسخة (أ) — مستوى متوسط', exam: mid.exam, shortages: mid.shortages });
+    if (hard.exam) out.push({ label: 'النسخة (ب) — مستوى صعب', exam: hard.exam, shortages: hard.shortages });
+    if (!out.length) { toast('مفيش أسئلة كفاية لعمل نسختين — زوّد الأسئلة أو غيّر النوع'); return; }
+    state.exams = out;
+    location.hash = '#/exam';
+  }
+
+  function countLevel(arr, k) { var n = 0; arr.forEach(function (q) { if (lvl(q) === k) n++; }); return n; }
+
   function viewExam() {
-    var e = state.exam;
-    if (!e) { location.hash = '#/t'; return; }
+    var list = state.exams;
+    if (!list || !list.length) { location.hash = '#/t'; return; }
     var html = '<div class="no-print row" style="margin-bottom:12px">' +
       '<button class="btn primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>' +
-      '<button class="btn ghost" onclick="history.back()">تعديل الامتحان</button>' +
-      '</div>' + examSheet(e, false);
-    if (e.answers) html += examSheet(e, true);
+      '<button class="btn ghost" onclick="history.back()">تعديل الامتحان</button></div>';
+    list.forEach(function (item, i) {
+      html += '<div class="no-print verhead">' + esc(item.label) + '</div>';
+      if (item.shortages && item.shortages.length) {
+        html += '<div class="no-print shortage"><b>نواقص في الأسئلة:</b><br>' + item.shortages.map(esc).join('<br>') +
+          '<br><span>الورقة اتعملت بالمتاح فعلًا من الدروس المحددة، ومفيش أسئلة اتاخدت من درس تاني.</span></div>';
+      }
+      html += examSheet(item.exam, false);
+      if (item.exam.answers) html += examSheet(item.exam, true);
+    });
     app.innerHTML = html;
+  }
+
+  function secTitle(sec, i) {
+    if (sec.level) return 'السؤال ' + ordinal(i) + ': أسئلة ' + LEVELS[sec.level];
+    return 'السؤال ' + ordinal(i) + ': ' + TYPE_TITLES[sec.type];
+  }
+
+  function ownerLine() {
+    return '© ' + new Date().getFullYear() + ' علوم بالمصري — جميع الحقوق محفوظة' +
+      (settings.owner ? ' · إعداد: ' + esc(settings.owner) : '');
   }
 
   function examSheet(e, isAnswers) {
     var h = '<div class="sheet' + (isAnswers ? ' page-break' : '') + '">';
     if (!isAnswers) {
       h += '<div class="head">' +
-        '<div class="c r"><b>' + esc(e.school || '') + '</b>' + (e.teacher ? '<br>' + esc(e.teacher) : '') + '</div>' +
+        '<div class="c r"><b>' + esc(e.school || '') + '</b>' + (e.teacher ? '<br>' + esc(e.teacher) : '') + '<br>إعداد: ' + esc(settings.owner || 'أ. حسام عمران') + '</div>' +
         '<div class="c m">' + esc(e.term) + '<br>' + esc(e.gradeLabel) + '</div>' +
-        '<div class="c l">اسم الطالب: ..........................<br>الفصل: ...............</div>' +
-        '</div>' +
-        '<h2>اختبار مادة العلوم</h2>' +
+        '<div class="c l">اسم الطالب: ..........................<br>الفصل: ...............</div></div>' +
+        '<h2>اختبار مادة العلوم' + (e.onlyLevel ? ' — مستوى ' + LEVELS[e.onlyLevel] : '') + '</h2>' +
         '<div class="subtitle">الزمن: ' + esc(e.duration) + ' — الدرجة الكلية: ' + e.totalMarks + ' درجة</div>';
       e.sections.forEach(function (sec, n) {
-        h += '<div class="qsec"><div class="st">السؤال ' + ordinal(n) + ': ' + TYPE_TITLES[sec.type] + '</div>';
+        h += '<div class="qsec"><div class="st">' + secTitle(sec, n) + '</div>';
         sec.items.forEach(function (q, i) {
-          h += '<div class="qi"><span class="n">' + (i + 1) + ')</span>' + esc(q.q);
-          if (sec.type === 'mcq' || sec.type === 'fill') {
+          h += '<div class="qi"><span class="n">' + (i + 1) + ')</span>';
+          if (sec.level) h += '<span class="qtag">[' + TYPE_NAMES[q.type] + ']</span> ';
+          h += esc(q.q);
+          if (q.type === 'mcq' || q.type === 'fill') {
             h += '<div class="optsline">' + (q.o || []).map(function (o, k) { return '(' + LETTERS[k] + ') ' + esc(o); }).join(' &nbsp;&nbsp; ') + '</div>';
-          } else if (sec.type === 'tf') {
+          } else if (q.type === 'tf') {
             h += ' <span class="tf-line">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>';
+          } else if (isOpen(q.type)) {
+            h += '<div class="lines"><i></i><i></i><i></i></div>';
           }
           h += '</div>';
         });
@@ -841,29 +1083,29 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
         h += '</div>';
       });
     } else {
-      h += '<div class="head"><div class="c r"><b>نموذج الإجابة</b></div><div class="c m">' + esc(e.gradeLabel) + '</div><div class="c l">' + esc(e.term) + '</div></div>' +
+      h += '<div class="head"><div class="c r"><b>نموذج الإجابة</b><br>إعداد: ' + esc(settings.owner || 'أ. حسام عمران') + '</div><div class="c m">' + esc(e.gradeLabel) + '</div><div class="c l">' + esc(e.term) + '</div></div>' +
         '<h2>الإجابات النموذجية</h2>';
       e.sections.forEach(function (sec, k) {
-        h += '<div class="qsec"><div class="st">السؤال ' + ordinal(k) + ' (' + TYPE_NAMES[sec.type] + ')</div>';
+        h += '<div class="qsec"><div class="st">' + (sec.level ? 'السؤال ' + ordinal(k) + ' (أسئلة ' + LEVELS[sec.level] + ')' : 'السؤال ' + ordinal(k) + ' (' + TYPE_NAMES[sec.type] + ')') + '</div>';
         sec.items.forEach(function (q, i) {
           var a = '';
           if (q.type === 'mcq' || q.type === 'fill') a = LETTERS[q.a] + ') ' + esc((q.o || [])[q.a]);
           else if (q.type === 'tf') a = q.a ? 'صح ✓' : 'خطأ ✗';
           else if (q.type === 'match') a = (q.pairs || []).map(function (p) { return esc(p[0]) + ' ← ' + esc(p[1]); }).join(' · ');
           else if (q.type === 'order') a = (q.items || []).map(esc).join(' ← ');
+          else a = esc(q.a);
           h += '<div class="qi"><span class="n">' + (i + 1) + ')</span>' + a + '</div>';
         });
         h += '</div>';
       });
     }
+    h += '<div class="sheet-foot">' + ownerLine() + '</div>';
     return h + '</div>';
   }
 
   function matchTable(items) {
     var left = [], right = [];
-    items.forEach(function (q) {
-      (q.pairs || []).forEach(function (p) { left.push(p[0]); right.push(p[1]); });
-    });
+    items.forEach(function (q) { (q.pairs || []).forEach(function (p) { left.push(p[0]); right.push(p[1]); }); });
     var h = '<table class="mtable"><tr><th>العمود (أ)</th><th>العمود (ب)</th></tr>';
     for (var i = 0; i < Math.max(left.length, right.length); i++) {
       h += '<tr><td>' + (left[i] ? (i + 1) + ') ' + esc(left[i]) : '') + '</td><td>' + (right[i] ? LETTERS[i] + ') ' + esc(right[i]) : '') + '</td></tr>';
@@ -872,7 +1114,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   }
 
   function ordinal(n) {
-    return ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'][n] || String(n + 1);
+    return ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'][n] || String(n + 1);
   }
 
   /* ---------- student ---------- */
@@ -880,8 +1122,13 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     var u = unitById(unitId);
     if (!u) return viewHome();
     var g = gradeById(u.grade);
+    var lc = counts(u, null).level;
     var html = '<div class="unit-head"><h2>' + esc(g.label) + ' — ' + esc(u.term) + '</h2>' +
       '<div class="meta">' + u.lessons.length + ' درس · ' + countQ(u) + ' سؤال</div>' +
+      '<div class="field" style="margin-top:10px"><label>مستواك</label><div class="levels">' +
+      [[0, 'كل المستويات'], [1, 'سهل (' + lc[1] + ')'], [2, 'متوسط (' + lc[2] + ')'], [3, 'صعب (' + lc[3] + ')']].map(function (o) {
+        return '<button class="lvlbtn ' + (state.level === o[0] ? 'on' : '') + '" onclick="APP.setLevel(' + o[0] + ')">' + o[1] + '</button>';
+      }).join('') + '</div></div>' +
       '<div class="row" style="margin-top:12px"><button class="btn amber" onclick="APP.startUnitQuiz(\'' + unitId + '\')">امتحان سريع على الترم (15 سؤال)</button></div></div>';
     groupedLessons(u).forEach(function (grp) {
       html += '<h3 class="sec">' + esc(grp.name) + '</h3>';
@@ -890,8 +1137,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
         html += '<a class="lesson" href="#/l/' + unitId + '/' + l.id + '">' +
           '<div class="num">' + (i + 1) + '</div>' +
           '<div class="txt"><b>' + esc(l.title) + '</b><small>' + (l.questions || []).length + ' سؤال' + (l.page ? ' · صفحة ' + esc(l.page) : '') + '</small></div>' +
-          (pr ? '<span class="score">' + pr + '%</span>' : '') +
-          '<div class="go">›</div></a>';
+          (pr ? '<span class="score">' + pr + '%</span>' : '') + '<div class="go">›</div></a>';
       });
     });
     app.innerHTML = html;
@@ -928,12 +1174,10 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
       html += '<div class="content"><h2>' + esc(l.title) + '</h2>' +
         '<p style="color:var(--mut)">اختبار قصير على الدرس، بدون مساعدة — النتيجة والمراجعة في الآخر.</p>' +
         '<div class="row" style="margin-top:12px"><button class="btn primary" onclick="APP.startQuiz()">ابدأ الاختبار (' +
-        Math.min(10, solvable(l).length) + ' أسئلة)</button></div></div>';
+        Math.min(10, (l.questions || []).length) + ' أسئلة)</button></div></div>';
     }
     app.innerHTML = html;
   }
-
-  function solvable(l) { return (l.questions || []).filter(function (q) { return q.type === 'mcq' || q.type === 'fill' || q.type === 'tf'; }); }
 
   /* practice */
   function practiceHtml(l) {
@@ -941,7 +1185,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     if (!p || p.lessonId !== l.id) {
       return '<div class="content"><h2>' + esc(l.title) + '</h2>' +
         '<p style="color:var(--mut)">هنحل أسئلة الدرس واحد ورا التاني، وكل إجابة بتظهر صح ولا غلط على طول.</p>' +
-        '<div class="chips"><span class="chip">' + solvable(l).length + ' سؤال</span></div>' +
+        '<div class="chips"><span class="chip">' + (l.questions || []).length + ' سؤال</span></div>' +
         '<div style="margin-top:14px"><button class="btn primary" onclick="APP.startPractice()">يلا نبدأ</button></div></div>';
     }
     if (p.i >= p.qs.length) {
@@ -954,7 +1198,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     var q = p.qs[p.i];
     var html = '<div class="qcount">سؤال ' + (p.i + 1) + ' من ' + p.qs.length + ' · صح ' + p.right + '</div>' +
       '<div class="pbar"><i style="width:' + Math.round(p.i / p.qs.length * 100) + '%"></i></div>' +
-      practiceCard(q, p.answered, p.picked);
+      practiceCard(q, p.answered, p.picked, p.revealed);
     if (p.answered) {
       html += '<div class="row" style="margin-top:12px"><button class="btn primary" onclick="APP.nextPractice()">' +
         (p.i + 1 >= p.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button></div>';
@@ -962,9 +1206,20 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     return html;
   }
 
-  function practiceCard(q, answered, picked) {
-    var html = '<div class="qbox"><div class="qtext">' + esc(q.q) + '</div>';
-    if (q.type === 'tf') {
+  function practiceCard(q, answered, picked, revealed) {
+    var html = '<div class="qbox"><div class="qbadges">' + badge(q) + '</div><div class="qtext">' + esc(q.q) + '</div>';
+    if (isOpen(q.type)) {
+      if (!revealed) {
+        html += '<button class="btn ghost" onclick="APP.reveal()">اعرض الإجابة النموذجية</button>';
+      } else {
+        html += '<div class="feedback ok">' + esc(q.a) + '</div>';
+        if (!answered) {
+          html += '<div class="row" style="margin-top:10px">' +
+            '<button class="btn primary" onclick="APP.answer(1)">أجبت صح ✓</button>' +
+            '<button class="btn ghost" onclick="APP.answer(0)">محتاج أراجع</button></div>';
+        }
+      }
+    } else if (q.type === 'tf') {
       html += '<div class="opts">' + [true, false].map(function (v) {
         var cls = 'opt';
         if (answered) {
@@ -985,9 +1240,11 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
         return '<button class="' + cls + '" onclick="APP.answer(' + i + ')"><span class="lbl">' + LETTERS[i] + ')</span><span>' + esc(o) + '</span></button>';
       }).join('') + '</div>';
     }
-    if (answered) {
+    if (answered && !isOpen(q.type)) {
       var ok = isRight(q, picked);
       html += '<div class="feedback ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'إجابة صحيحة ✓' : 'الإجابة الصح: ' + correctText(q)) + '</div>';
+    } else if (answered && isOpen(q.type)) {
+      html += '<div class="feedback ' + (picked ? 'ok' : 'no') + '">' + (picked ? 'تمام، كمل' : 'راجع الإجابة النموذجية مرة كمان') + '</div>';
     }
     return html + '</div>';
   }
@@ -998,12 +1255,20 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   }
   function correctText(q) {
     if (q.type === 'tf') return q.a ? 'صح ✓' : 'خطأ ✗';
+    if (isOpen(q.type)) return esc(q.a);
     return LETTERS[q.a] + ') ' + esc((q.o || [])[q.a]);
   }
 
   /* quiz */
-  function quizCard(q) {
-    var html = '<div class="qbox"><div class="qtext">' + esc(q.q) + '</div><div class="opts">';
+  function quizCard(q, revealed) {
+    var html = '<div class="qbox"><div class="qbadges">' + badge(q) + '</div><div class="qtext">' + esc(q.q) + '</div>';
+    if (isOpen(q.type)) {
+      if (!revealed) return html + '<button class="btn ghost" onclick="APP.quizReveal()">اعرض الإجابة النموذجية</button></div>';
+      return html + '<div class="feedback ok">' + esc(q.a) + '</div><div class="row" style="margin-top:10px">' +
+        '<button class="btn primary" onclick="APP.quizAnswer(1)">أجبت صح ✓</button>' +
+        '<button class="btn ghost" onclick="APP.quizAnswer(0)">محتاج أراجع</button></div></div>';
+    }
+    html += '<div class="opts">';
     if (q.type === 'tf') {
       html += [true, false].map(function (v, i) {
         return '<button class="opt" onclick="APP.quizAnswer(' + i + ')"><span class="lbl">' + (v ? '✓' : '✗') + '</span><span>' + (v ? 'صح' : 'خطأ') + '</span></button>';
@@ -1027,7 +1292,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
         '<div class="review">' + z.qs.map(function (q, i) {
           var ok = z.answers[i] === true;
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
-            '<div style="font-size:14.5px;font-weight:600">' + (ok ? '✓' : '✗') + ' ' + esc(q.q) + '</div>' +
+            '<div style="font-size:14.5px;font-weight:600">' + (ok ? '✓' : '✗') + ' ' + esc(q.q) + ' ' + badge(q) + '</div>' +
             '<div style="font-size:13.5px;color:' + (ok ? 'var(--ok)' : 'var(--bad)') + '">' + correctText(q) + '</div></div>';
         }).join('') + '</div>' +
         '<div class="row" style="margin-top:16px"><button class="btn primary" onclick="APP.againQuiz()">جرب تاني</button>' +
@@ -1037,7 +1302,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     }
     var q = z.qs[z.i];
     app.innerHTML = '<div class="qcount">' + esc(title) + ' · سؤال ' + (z.i + 1) + ' من ' + z.qs.length + '</div>' +
-      '<div class="pbar"><i style="width:' + Math.round(z.i / z.qs.length * 100) + '%"></i></div>' + quizCard(q);
+      '<div class="pbar"><i style="width:' + Math.round(z.i / z.qs.length * 100) + '%"></i></div>' + quizCard(q, z.revealed);
   }
 
   function saveQuizProgress(z) {
@@ -1045,7 +1310,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     if (z.lessonId) { if (!progress[z.lessonId] || progress[z.lessonId] < pct) { progress[z.lessonId] = pct; save('oloom_progress', progress); } }
   }
 
-  /* ---------- public actions ---------- */
+  /* ---------- actions ---------- */
   window.APP = {
     back: function () { if (history.length > 1) history.back(); else location.hash = ''; },
     fontSize: function (d) { fontPx = Math.min(24, Math.max(14, fontPx + d)); applyFont(); save('oloom_font', fontPx); },
@@ -1061,16 +1326,17 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     },
     showBank: function (unitId, lessonId) { showBank(unitId, lessonId); },
     buildExam: function (unitId) { buildExam(unitId); },
-    setTab: function (t) {
-      state.tab = t; state.practice = null; state.quiz = null;
-      viewLesson(state.unit.id, state.lesson.id);
-    },
+    buildPair: function (unitId) { buildPair(unitId); },
+    setTab: function (t) { state.tab = t; state.practice = null; state.quiz = null; viewLesson(state.unit.id, state.lesson.id); },
+    setLevel: function (k) { state.level = k; render(); },
     startPractice: function () {
-      var l = state.lesson, qs = shuffle(solvable(l));
-      state.practice = { lessonId: l.id, qs: qs, i: 0, right: 0, answered: false, picked: null };
+      var l = state.lesson, pool = filterLevel(l.questions || []);
+      if (!pool.length) { toast('مفيش أسئلة بالمستوى ده في الدرس — اختار مستوى تاني'); return; }
+      state.practice = { lessonId: l.id, qs: shuffle(pool), i: 0, right: 0, answered: false, picked: null, revealed: false };
       state.tab = 'تدرّب';
       viewLesson(state.unit.id, l.id);
     },
+    reveal: function () { state.practice.revealed = true; viewLesson(state.unit.id, state.lesson.id); },
     answer: function (v) {
       var p = state.practice;
       if (!p || p.answered) return;
@@ -1080,29 +1346,33 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     },
     nextPractice: function () {
       var p = state.practice;
-      p.i++; p.answered = false; p.picked = null;
+      p.i++; p.answered = false; p.picked = null; p.revealed = false;
       viewLesson(state.unit.id, state.lesson.id);
     },
     startQuiz: function () {
-      var l = state.lesson, qs = shuffle(solvable(l)).slice(0, 10);
-      state.quiz = { qs: qs, i: 0, right: 0, answers: [], done: false, lessonId: l.id, title: l.title, back: 'lesson' };
+      var l = state.lesson;
+      var poolQ = filterLevel(l.questions || []); if (!poolQ.length) { toast('مفيش أسئلة بالمستوى ده في الدرس'); return; }
+      state.quiz = { qs: shuffle(poolQ).slice(0, 10), i: 0, right: 0, answers: [], done: false, revealed: false, lessonId: l.id, title: l.title, back: 'lesson' };
       renderQuiz();
     },
     startUnitQuiz: function (unitId) {
       var u = unitById(unitId), pool = [];
-      u.lessons.forEach(function (l) { solvable(l).forEach(function (q) { pool.push(q); }); });
-      state.quiz = { qs: shuffle(pool).slice(0, 15), i: 0, right: 0, answers: [], done: false, unitId: unitId, title: 'امتحان سريع — ' + u.term, back: 'unit' };
+      u.lessons.forEach(function (l) { filterLevel(l.questions || []).forEach(function (q) { pool.push(q); }); });
+      if (!pool.length) { toast('مفيش أسئلة بالمستوى ده في الترم — اختار مستوى تاني'); return; }
+      state.quiz = { qs: shuffle(pool).slice(0, 15), i: 0, right: 0, answers: [], done: false, revealed: false, unitId: unitId, title: 'امتحان سريع — ' + u.term, back: 'unit' };
       renderQuiz();
     },
+    quizReveal: function () { state.quiz.revealed = true; renderQuiz(); },
     quizAnswer: function (idx) {
       var z = state.quiz;
       if (!z || z.done) return;
       var q = z.qs[z.i], ok;
-      if (q.type === 'tf') ok = (idx === 0) === !!q.a;
+      if (isOpen(q.type)) ok = !!idx;
+      else if (q.type === 'tf') ok = (idx === 0) === !!q.a;
       else ok = idx === q.a;
       z.answers[z.i] = ok;
       if (ok) z.right++;
-      z.i++;
+      z.i++; z.revealed = false;
       if (z.i >= z.qs.length) { z.done = true; saveQuizProgress(z); }
       renderQuiz();
     },
@@ -1120,12 +1390,12 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     printLesson: function () { window.print(); }
   };
 
-  /* ---------- boot ---------- */
   window.addEventListener('hashchange', function () {
     state.practice = null; state.quiz = null; state.tab = 'شرح';
     render();
   });
   applyFont();
+  drawFooter();
   render();
 })();
 
