@@ -7,14 +7,14 @@
 <title>علوم بالمصري — إعدادي وبكالوريا</title>
 <style>
 :root{
-  --teal:#0B6E6E; --teal-dark:#085656; --teal-soft:#e6efef;
-  --navy:#1F3A5F; --plum:#4A2C5A;
-  --gold:#D9A441; --gold-dark:#bf8c2b; --gold-soft:#fbf2df;
-  --amber:#D9A441; --amber-soft:#fbf2df;
-  --coral:#8C3B33; --coral-dark:#73302a; --coral-soft:#f7e9e7;
-  --green-900:#085656; --green-800:#0B6E6E; --green-700:#0B6E6E; --green-500:#137d7d;
-  --ink:#22262b; --mut:#5f6a6a; --line:#e5ddcd;
-  --bg:#FAF7F2; --card:#ffffff; --ok:#1f7a55; --bad:#9c3a2e;
+  --teal:#084F4F; --teal-dark:#063c3c; --teal-soft:#dfeae9;
+  --navy:#16293F; --plum:#3A2145;
+  --gold:#C08F35; --gold-dark:#a5782a; --gold-soft:#f6ead2;
+  --amber:#C08F35; --amber-soft:#f6ead2;
+  --coral:#7A3129; --coral-dark:#632720; --coral-soft:#f2e3e0;
+  --green-900:#063c3c; --green-800:#084F4F; --green-700:#084F4F; --green-500:#0d6363;
+  --ink:#1F2328; --mut:#565f5f; --line:#ded3c1;
+  --bg:#F5EEE3; --card:#fffdfa; --ok:#1c6f4c; --bad:#8f3529;
   --fs:17px; --acc:var(--teal);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -28,7 +28,7 @@ a{color:var(--teal);text-decoration:none}
 .wrap{max-width:780px;margin:0 auto;padding:0 14px 60px}
 
 /* top bar */
-.topbar{background:linear-gradient(135deg,#0f7d7d,#085656);color:#fff;border-bottom:3px solid var(--gold);
+.topbar{background:linear-gradient(135deg,#0a5f5f,#063c3c);color:#fff;border-bottom:3px solid var(--gold);
   padding:14px 0 16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .topbar .wrap{display:flex;align-items:center;gap:10px;padding-bottom:0}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
@@ -51,24 +51,24 @@ a{color:var(--teal);text-decoration:none}
 .mode .ic{font-size:30px;line-height:1.2}
 .mode b{display:block;font-size:17px;margin-top:6px}
 .mode span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
-.mode.teacher{border-color:#d6e2e2;background:linear-gradient(180deg,#fff,#f2f7f7);border-top:4px solid var(--teal)}
-.mode.student{border-color:#eadfc8;background:linear-gradient(180deg,#fff,#fbf5e8);border-top:4px solid var(--gold)}
+.mode.teacher{border-color:#cfdedd;background:linear-gradient(180deg,#fffdfa,#eef5f4);border-top:4px solid var(--teal)}
+.mode.student{border-color:#e3d5ba;background:linear-gradient(180deg,#fffdfa,#f8efdd);border-top:4px solid var(--gold)}
 
 h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 
 .grades{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:18px;padding:16px 15px;
   cursor:pointer;display:block;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(10,53,39,.05)}
-.gcard.g1{--acc:#0B6E6E}
-.gcard.g2{--acc:#1F3A5F}
-.gcard.g3{--acc:#4A2C5A}
-.gcard.s1{--acc:#9A7328}
+.gcard.g1{--acc:#084F4F}
+.gcard.g2{--acc:#16293F}
+.gcard.g3{--acc:#3A2145}
+.gcard.s1{--acc:#8A6520}
 .unit-head{border-top:4px solid var(--acc,#0FA3A3)}
 .gcard:active{transform:scale(.985)}
 .gcard .g-ic{font-size:24px}
 .gcard b{display:block;font-size:16px;margin-top:4px}
 .gcard small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
-.gcard .badge{position:absolute;top:10px;left:10px;background:var(--teal-soft);color:#0B6E6E;
+.gcard .badge{position:absolute;top:10px;left:10px;background:var(--teal-soft);color:#084F4F;
   font-size:11.5px;border-radius:999px;padding:2px 9px}
 
 /* unit list */
@@ -82,7 +82,7 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 .lesson{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
   border-radius:16px;padding:14px 15px;margin-bottom:10px;cursor:pointer;box-shadow:0 2px 8px rgba(31,58,95,.05)}
 .lesson:active{background:#fafcfb}
-.lesson .num{width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:#0B6E6E;
+.lesson .num{width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:#084F4F;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:0 0 auto}
 .lesson .txt{flex:1;min-width:0}
 .lesson .txt b{display:block;font-size:15.5px;font-weight:600}
@@ -97,7 +97,7 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;
   padding:13px 18px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;width:100%}
-.btn.primary{background:var(--gold);color:#2b2416;box-shadow:0 2px 8px rgba(217,164,65,.3)}
+.btn.primary{background:var(--gold);color:#20190b;box-shadow:0 2px 8px rgba(192,143,53,.32)}
 .btn.primary:active{background:var(--gold-dark)}
 .btn.amber{background:var(--teal);color:#fff}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
@@ -195,9 +195,9 @@ h3.sec{font-size:15px;color:var(--mut);font-weight:600;margin:22px 4px 10px}
 /* badges, levels, footer */
 .tag{display:inline-block;background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:1px 9px;font-size:11.5px;margin-inline-end:5px}
 .lvl{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px}
-.lvl.l1{background:#e6efef;color:#0B6E6E}
-.lvl.l2{background:#fbf2df;color:#8a6412}
-.lvl.l3{background:#f7e9e7;color:#8C3B33}
+.lvl.l1{background:#dfeae9;color:#084F4F}
+.lvl.l2{background:#f6ead2;color:#7d5a10}
+.lvl.l3{background:#f2e3e0;color:#7A3129}
 .qbadges{margin-bottom:8px}
 .levels{display:flex;gap:6px;flex-wrap:wrap}
 .lvlbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13.5px;color:var(--mut);cursor:pointer}
