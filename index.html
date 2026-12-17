@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5B2E8C">
-<!-- build: 2026-12-17 06:31 · Cairo 21px -->
+<!-- build: 2026-12-17 06:33 · Cairo 21px · types match+order -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -786,7 +786,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     { id: 's1', label: 'الصف الأول الثانوي', short: 'أولى ثانوي — بكالوريا', ic: '🎓' }
   ];
 
-  var TYPES = ['mcq', 'fill', 'tf', 'match', 'reason', 'whatif', 'calc', 'figure'];
+  var TYPES = ['mcq', 'fill', 'tf', 'match', 'reason', 'whatif', 'calc', 'figure', 'order'];
   var TYPE_TITLES = {
     mcq: 'اختر الإجابة الصحيحة مما بين الأقواس:',
     fill: 'أكمل ما يأتي باختيار ما يناسب الفراغ:',
@@ -795,17 +795,24 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     reason: 'علل لما يأتي:',
     whatif: 'ماذا يحدث لو ...؟',
     calc: 'أجب عن المسائل الآتية:',
-    figure: 'أجب عن الأسئلة الآتية على الرسم:'
+    figure: 'أجب عن الأسئلة الآتية على الرسم:',
+    order: 'رتّب ما يأتي:'
   };
   var TYPE_NAMES = {
     mcq: 'اختيار من متعدد', fill: 'إكمال', tf: 'صواب وخطأ', match: 'توصيل',
-    reason: 'علّل', whatif: 'ماذا يحدث لو', calc: 'مسألة حسابية', figure: 'سؤال على الرسم'
+    reason: 'علّل', whatif: 'ماذا يحدث لو', calc: 'مسألة حسابية', figure: 'سؤال على الرسم', order: 'ترتيب'
   };
-  var OPEN_TYPES = { reason: 1, whatif: 1, calc: 1, figure: 1 };
+  var OPEN_TYPES = { reason: 1, whatif: 1, calc: 1, figure: 1, match: 1, order: 1 };
   var LEVELS = { 1: 'سهل', 2: 'متوسط', 3: 'صعب' };
   var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
 
   function isOpen(t) { return !!OPEN_TYPES[t]; }
+  function modelAnswer(q) {
+    if (q.a != null && String(q.a).trim() !== '') return String(q.a);
+    if (q.type === 'match') return (q.pairs || []).map(function (p) { return p[0] + ' ← ' + p[1]; }).join(' · ');
+    if (q.type === 'order') return (q.items || []).map(function (t, i) { return (i + 1) + '. ' + t; }).join('  ');
+    return '';
+  }
   function filterLevel(qs) { return (qs || []).filter(function (q) { return !state.level || lvl(q) === state.level; }); }
   function lvl(q) { var n = parseInt(q.level, 10); return n === 3 ? 3 : (n === 1 ? 1 : 2); }
 
@@ -1240,6 +1247,16 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
             h += '<div class="optsline">' + (q.o || []).map(function (o, k) { return '(' + LETTERS[k] + ') ' + esc(o); }).join(' &nbsp;&nbsp; ') + '</div>';
           } else if (q.type === 'tf') {
             h += ' <span class="tf-line">(&nbsp;&nbsp;&nbsp;&nbsp;)</span>';
+          } else if (q.type === 'order') {
+            var its = (q.items || []).slice();
+            if (!isAnswers) its = its.slice().reverse();
+            h += '<div class="optsline">' + its.map(function (t) { return '• ' + esc(t); }).join(' &nbsp;&nbsp; ') + '</div>';
+            if (isAnswers) h += '<div class="optsline"><b>الإجابة:</b> ' + (q.items || []).map(function (t, i) { return (i + 1) + ') ' + esc(t); }).join(' ← ') + '</div>';
+            else h += '<div class="lines"><i></i></div>';
+          } else if (q.type === 'match') {
+            h += '<div class="optsline">' + (q.pairs || []).map(function (p) { return esc(p[0]); }).join(' &nbsp;|&nbsp; ') + '</div>';
+            h += '<div class="optsline">' + (q.pairs || []).map(function (p) { return esc(p[1]); }).join(' &nbsp;|&nbsp; ') + '</div>';
+            if (isAnswers) h += '<div class="optsline"><b>الإجابة:</b> ' + (q.pairs || []).map(function (p) { return esc(p[0]) + ' ← ' + esc(p[1]); }).join(' · ') + '</div>';
           } else if (isOpen(q.type)) {
             h += '<div class="lines"><i></i><i></i><i></i></div>';
           }
@@ -1390,7 +1407,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
       if (!revealed) {
         html += '<button class="btn ghost" onclick="APP.reveal()">اعرض الإجابة النموذجية</button>';
       } else {
-        html += '<div class="feedback ok">' + esc(q.a) + '</div>';
+        html += '<div class="feedback ok">' + esc(modelAnswer(q)) + '</div>';
         if (!answered) {
           html += '<div class="row" style="margin-top:10px">' +
             '<button class="btn primary" onclick="APP.answer(1)">أجبت صح ✓</button>' +
@@ -1433,7 +1450,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   }
   function correctText(q) {
     if (q.type === 'tf') return q.a ? 'صح ✓' : 'خطأ ✗';
-    if (isOpen(q.type)) return esc(q.a);
+    if (isOpen(q.type)) return esc(modelAnswer(q));
     return LETTERS[q.a] + ') ' + esc((q.o || [])[q.a]);
   }
 
@@ -1442,7 +1459,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     var html = '<div class="qbox"><div class="qbadges">' + badge(q) + '</div><div class="qtext">' + esc(q.q) + '</div>';
     if (isOpen(q.type)) {
       if (!revealed) return html + '<button class="btn ghost" onclick="APP.quizReveal()">اعرض الإجابة النموذجية</button></div>';
-      return html + '<div class="feedback ok">' + esc(q.a) + '</div><div class="row" style="margin-top:10px">' +
+      return html + '<div class="feedback ok">' + esc(modelAnswer(q)) + '</div><div class="row" style="margin-top:10px">' +
         '<button class="btn primary" onclick="APP.quizAnswer(1)">أجبت صح ✓</button>' +
         '<button class="btn ghost" onclick="APP.quizAnswer(0)">محتاج أراجع</button></div></div>';
     }
