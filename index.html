@@ -815,6 +815,15 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   var progress = load('oloom_progress', {});
   var fontPx = load('oloom_font', 17);
 
+  function hashPw(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) & 0x7fffffff;
+    return 'h' + h.toString(36);
+  }
+  function unlocked() { try { return sessionStorage.getItem('oloom_unlocked') === '1'; } catch (e) { return false; } }
+  function unlock() { try { sessionStorage.setItem('oloom_unlocked', '1'); } catch (e) {} }
+  function savedPw() { return load('oloom_pw', null); }
+
   /* ---------- helpers ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -873,6 +882,7 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     drawFooter();
     if (!p.length) return viewHome();
     if (p[0] === 't') {
+      if (!unlocked()) return viewLock();
       if (p.length === 1) return viewModeGrades('teacher');
       if (p[1] === 'u') return viewTeacherUnit(p[2]);
       return viewModeUnits('teacher', p[1]);
@@ -889,6 +899,18 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   }
 
   var PUBLISHED = '17 ديسمبر 2026';
+
+  function viewLock() {
+    var has = savedPw();
+    app.innerHTML = '<div class="hero"><h2>' + (has ? 'وضع المدرس مقفول' : 'اعمل كلمة سر لوضع المدرس') + '</h2>' +
+      '<p>' + (has ? 'اكتب كلمة السر عشان تدخل على بنك الأسئلة وإنشاء الامتحانات.' : 'أول مرة تدخل وضع المدرس، اختار كلمة سر بتتخزن على جهازك بس.') + '</p></div>' +
+      '<div class="panel">' +
+      '<div class="field"><label>' + (has ? 'كلمة السر' : 'كلمة السر الجديدة') + '</label><input id="pw1" type="password" autocomplete="off"></div>' +
+      (has ? '' : '<div class="field"><label>تأكيد كلمة السر</label><input id="pw2" type="password" autocomplete="off"></div>') +
+      '<div class="row" style="margin-top:8px"><button class="btn primary" onclick="APP.pwSubmit()">' + (has ? 'دخول' : 'حفظ والدخول') + '</button></div>' +
+      '<div class="hint" style="margin-top:10px">ده قفل بسيط مش حماية حقيقية: الموقع صفحات ثابتة ومحتواه مفتوح لأي حد يعرف اللينك، والقفل بيمنع الطالب إنه يدخل وضع المدرس بالغلط أو يفتح بنك الأسئلة. كلمة السر بتتخزن على جهازك بس ومفيش سيرفر بيستقبلها.</div>' +
+      '</div>';
+  }
 
   function drawFooter() {
     var f = document.getElementById('foot');
@@ -942,7 +964,8 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
     app.innerHTML = '<div class="hero"><h2>' + (teacher ? 'وضع المدرس' : 'وضع الطالب') + '</h2>' +
       '<p>' + (teacher ? 'اختار الصف، حدد الدروس، اختار أنواع الأسئلة وصعوبتها، وطلّع امتحان مطبوع مع نموذج الإجابة.'
         : 'اختار الصف، افتح الدرس، وذاكر أو اختبر نفسك.') + '</p></div>' +
-      '<div class="grades">' + gradeCards(mode) + '</div>';
+      '<div class="grades">' + gradeCards(mode) + '</div>' +
+      (teacher ? '<div class="footer-note"><a href="#" onclick="APP.changePw();return false;">تغيير كلمة سر وضع المدرس</a></div>' : '');
   }
 
   function viewModeUnits(mode, gid) {
@@ -1464,6 +1487,31 @@ window.UNITS.push.apply(window.UNITS, [{"id":"s1t2","grade":"s1","term":"الت�
   /* ---------- actions ---------- */
   window.APP = {
     back: function () { if (history.length > 1) history.back(); else location.hash = ''; },
+    pwSubmit: function () {
+      var a = (document.getElementById('pw1') || {}).value || '';
+      var has = savedPw();
+      if (has) {
+        if (hashPw(a) === has) { unlock(); location.hash = '#/t'; render(); }
+        else toast('كلمة السر غلط');
+        return;
+      }
+      var b = (document.getElementById('pw2') || {}).value || '';
+      if (a.length < 4) { toast('كلمة السر 4 حروف على الأقل'); return; }
+      if (a !== b) { toast('الكلمتين مش متطابقين'); return; }
+      save('oloom_pw', hashPw(a));
+      unlock();
+      location.hash = '#/t'; render();
+      toast('اتحفظت كلمة السر على الجهاز');
+    },
+    changePw: function () {
+      var cur = prompt('كلمة السر الحالية');
+      if (cur === null) return;
+      if (hashPw(cur) !== savedPw()) { toast('كلمة السر الحالية غلط'); return; }
+      var np = prompt('كلمة السر الجديدة (4 حروف على الأقل)');
+      if (!np || np.length < 4) { toast('كلمة السر قصيرة'); return; }
+      save('oloom_pw', hashPw(np));
+      toast('اتغيرت كلمة السر');
+    },
     fontSize: function (d) { fontPx = Math.min(24, Math.max(14, fontPx + d)); applyFont(); save('oloom_font', fontPx); },
     selectAll: function (unitId, on) {
       var u = unitById(unitId);
